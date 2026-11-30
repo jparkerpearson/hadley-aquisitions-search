@@ -126,8 +126,14 @@ if (backgroundVideo) {
   let failed = false;
   let manuallyPaused = false;
   let usingWebm = false;
+  let explicitlyStarted = false;
+  let autoplayBlocked = false;
 
-  const motionAllowed = () => !motionPreference.matches && !connection?.saveData;
+  const motionAllowed = () => explicitlyStarted || (!motionPreference.matches && !connection?.saveData);
+
+  // Set the live property as well as the HTML attribute for muted autoplay.
+  backgroundVideo.muted = true;
+  backgroundVideo.defaultMuted = true;
 
   const setVideoStatus = (message = "") => {
     if (!videoStatus) return;
@@ -137,7 +143,9 @@ if (backgroundVideo) {
 
   const updateToggle = () => {
     if (!toggle) return;
-    const available = playable && motionAllowed() && !failed;
+    // Keep Play available even when autoplay or motion preferences prevent
+    // loading. Waiting for canplay first can leave Firefox with no way to start.
+    const available = !!backgroundVideo.dataset.videoSrc && !failed;
     toggle.hidden = !available;
     if (available) {
       const label = backgroundVideo.paused ? "Play background video" : "Pause background video";
@@ -170,6 +178,7 @@ if (backgroundVideo) {
     backgroundVideo.src = window.HadleyBackend.url(usingWebm ? backgroundVideo.dataset.webmSrc : source);
     backgroundVideo.load();
     sourceAttached = true;
+    updateToggle();
   };
 
   const syncPlayback = () => {
@@ -178,7 +187,7 @@ if (backgroundVideo) {
       setVideoStatus("");
       return;
     }
-    if (!heroVisible || document.hidden || manuallyPaused || failed) {
+    if (!heroVisible || document.hidden || manuallyPaused || autoplayBlocked || failed) {
       pauseVideo();
       return;
     }
@@ -189,6 +198,7 @@ if (backgroundVideo) {
       request.catch((error) => {
         updateToggle();
         if (error.name === "NotAllowedError") {
+          autoplayBlocked = true;
           setVideoStatus("Background video paused. Select Play to start.");
         } else if (error.name !== "AbortError") {
           setVideoStatus("Background video unavailable. The headline remains visible.");
@@ -229,12 +239,14 @@ if (backgroundVideo) {
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      if (!motionAllowed() || failed) return;
+      if (failed) return;
       manuallyPaused = !backgroundVideo.paused;
       if (manuallyPaused) {
         pauseVideo();
         setVideoStatus("");
       } else {
+        explicitlyStarted = true;
+        autoplayBlocked = false;
         setVideoStatus("");
         syncPlayback();
       }
@@ -242,6 +254,8 @@ if (backgroundVideo) {
   }
 
   const handleMotionChange = () => {
+    explicitlyStarted = false;
+    autoplayBlocked = false;
     if (!motionAllowed()) {
       unloadVideo();
       setVideoStatus("");
