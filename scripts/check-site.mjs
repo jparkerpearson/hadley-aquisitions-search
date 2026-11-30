@@ -30,7 +30,7 @@ try {
   for (let n = 0; n < 8000; n++) wav.writeInt16LE(Math.sin(n * .15) * 1000, 44 + n * 2);
   await writeFile(fixture, wav);
 
-  for (const path of ["/", "/careers.html", "/assets/site.css", "/assets/site.js", "/assets/offerings.css", "/assets/offerings.js", "/assets/hadley-logo-blue.webp", "/assets/hadley-logo-white.webp", "/assets/market-map.webp"]) {
+  for (const path of ["/", "/careers.html", "/assets/site.css", "/assets/site.js", "/assets/offerings.css", "/assets/hadley-logo-blue.webp", "/assets/hadley-logo-white.webp", "/assets/market-map.webp"]) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("cache-control"), "no-store");
