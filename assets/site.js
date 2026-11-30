@@ -16,11 +16,10 @@ if (document.body.classList.contains("home-page") && !location.hash && navigatio
 }
 
 const revealItems = document.querySelectorAll(
-  ".identity-section, .who-we-work-with, .product-offerings, .home-contact, .contact-section"
+  ".identity-section, .home-contact, .contact-section"
 );
 const revealChildren = document.querySelectorAll(
-  ".identity-title, .identity-mark, .stats-list li, .who-we-work-with h2, " +
-  ".who-we-work-with-list li, .product-offerings h2, .offerings-book, " +
+  ".identity-title, .identity-mark, .stats-list li, " +
   ".contact-title, .roles-header h1"
 );
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
