@@ -9,11 +9,11 @@ Use "Hadley" for app wording and browser tab titles, but show the original "Hadl
 
 **How to apply:** Keep Hadley in metadata, tab titles, and notification copy. Use Hadley AI logo artwork and matching accessible labels on the logo links.
 
-The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup or link to the lookup site.
+The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup wording. The user-approved "Try the tech" button may link to https://lookup.gethadley.com.
 
 **Why:** The user requested this first-three ordering and subsequently asked to remove all owner cell phone number links and references. They also asked to remove the descriptions and Learn more controls, then suggested a dark blue section with lighter blue cards using investment-site references.
 
-**How to apply:** Keep future website copy aligned with these six offerings unless the user changes the business direction. Preserve the approved scrolling card style with offering names, without generic icons, descriptions or Learn more controls, on a dark blue section with lighter blue cards. Keep Hadley's blue branding rather than adopting the earlier reference's green/serif styling. The user selected 48northpartners.com as design inspiration and supplied a logo and flyer as brand/content sources.
+**How to apply:** Preserve this business positioning, but do not restore the removed homepage offerings section. Keep Hadley's blue branding rather than adopting the earlier reference's green/serif styling.
 
 Below the trust logos, show the user's figures: "100+ transactions supported", "$500B+ partner AUM", and "$1B+ enterprise value created".
 
@@ -21,11 +21,11 @@ Below the trust logos, show the user's figures: "100+ transactions supported", "
 
 **How to apply:** Preserve the exact figures and labels, including "partner" AUM rather than claiming Hadley's own AUM.
 
-The user restored "Who we work with" with these groups: "AI roll-ups & high growth AI platforms", "Corporate development teams", "Private equity funds", and "Private equity portfolio companies".
+Do not show the "Who we work with" or "What we do" sections on the homepage.
 
-**Why:** These are the user-defined customer groups; this supersedes the earlier removal of the audience section.
+**Why:** The user explicitly confirmed removing both entire sections, including the audience list and service cards, not just their headings.
 
-**How to apply:** Keep these four names and their order, without substituting the earlier audience categories or adding descriptive marketing copy.
+**How to apply:** The homepage should go from the hero, trust logos and stats directly to Get in touch. Do not restore these sections unless requested.
 
 Do not show the "How it works" section or the three service offering cards on the homepage.
 
@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark inline contact form below the offerings, rather than a separate white "Get in touch" button section.
+End the homepage with a dark inline contact form after the stats, rather than a separate white "Get in touch" button section.
 
 **Why:** The user said the white area around the button looked weird and explicitly chose the dark inline form so visitors can scroll straight into it.
 
-**How to apply:** Blend the form into the dark offerings background and let homepage Contact navigation scroll to the form. Keep the form minimal and use an integrated submit action, not an isolated pale button. Preserve the standalone contact page for existing links.
+**How to apply:** Keep the form dark and let homepage Contact navigation scroll to it. Keep the form minimal and use an integrated submit action, not an isolated pale button. Preserve the standalone contact page for existing links.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 

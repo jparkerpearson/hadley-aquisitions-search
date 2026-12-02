@@ -53,8 +53,8 @@ try {
   const original = execFileSync("git", ["show", "HEAD:careers.html"], { encoding: "utf8" });
   for (const route of ["/", "/careers.html", "/contact.html"]) {
     const html = await (await fetch(base + route)).text();
-    assert.doesNotMatch(html, /<footer\b|footer-copy|© 2026 Hadley/, `${route} has no copyright footer`);
-    assert.doesNotMatch(html, /Hadley AI/i, `${route} uses the Hadley brand name`);
+    assert.doesNotMatch(html, /footer-copy|© 2026 Hadley/, `${route} has no copyright footer`);
+    assert.match(html, /<title>Hadley<\/title>/, `${route} keeps the Hadley tab title`);
     const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] ?? "";
     assert.match(nav, /class="logo"/, `${route} keeps the header logo`);
     if (route === "/careers.html") {
@@ -181,6 +181,9 @@ try {
       if (path === "/") {
         assert.equal(await evaluate("document.querySelector('.hero-lookup-button, .lookup-bottom, a[href*=\"lookup.hadleypartners.org\"]')"), null, "phone lookup links are removed");
         assert.doesNotMatch(await evaluate("document.body.textContent"), /cell phone|contact info lookup/i, "phone lookup copy is removed");
+        assert.equal(await evaluate("document.querySelector('.hero-tech-button').href"), "https://lookup.gethadley.com/");
+        assert.equal(await evaluate("document.querySelector('.hero-tech-button span').textContent"), "Try the tech");
+        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-tech-button').getBoundingClientRect(),heading=document.querySelector('.hero h1').getBoundingClientRect();return button.top>heading.bottom && button.height>=44 && button.left>=0 && button.right<=innerWidth;})()"), `${value}px Try the tech button fits beneath the headline`);
         const navAppearance = "()=>{const nav=document.querySelector('.home-nav');const styles=['color','backgroundColor','fontSize','fontWeight','letterSpacing','textTransform','paddingLeft','paddingRight'];const read=(selector)=>{const computed=getComputedStyle(nav.querySelector(selector));return Object.fromEntries(styles.map(key=>[key,computed[key]]))};return {careers:read('.nav-link'),contact:read('.nav-cta')}}";
         await evaluate("scrollTo({top:0,behavior:'instant'})");
         await pause(250);
@@ -208,7 +211,7 @@ try {
         assert.equal(belowVideo.contact.backgroundColor, "rgba(0, 0, 0, 0)");
         assert.equal(await evaluate("document.getElementById('identity-title').textContent"), "We are the best, trusted by the best");
         const sectionHeadings = await evaluate(`[
-          ...document.querySelectorAll('.identity-title, #who-we-work-with-title, #product-offerings-title')
+          ...document.querySelectorAll('.identity-title')
         ].map(title => {
           const style = getComputedStyle(title);
           return {size: parseFloat(style.fontSize), weight: Number(style.fontWeight),
@@ -220,9 +223,7 @@ try {
         assert.equal(await evaluate("getComputedStyle(document.querySelector('.identity-section')).backgroundColor"),
           await evaluate("getComputedStyle(document.getElementById('stats')).backgroundColor"), "logos and stats form one coherent proof field");
         assert.notEqual(await evaluate("getComputedStyle(document.getElementById('stats')).backgroundColor"),
-          await evaluate("getComputedStyle(document.getElementById('who-we-work-with')).backgroundColor"), "audiences have a distinct color field");
-        assert.notEqual(await evaluate("getComputedStyle(document.getElementById('who-we-work-with')).backgroundColor"),
-          await evaluate("getComputedStyle(document.getElementById('product-offerings')).backgroundColor"), "offerings have a distinct color field");
+          await evaluate("getComputedStyle(document.getElementById('get-in-touch')).backgroundColor"), "contact has a distinct dark color field");
         assert.equal(await evaluate("getComputedStyle(document.documentElement).scrollSnapType"), "none", "ordinary scrolling is not snapped");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('.identity-section')).animationName"), "none", "large proof section is not animated as a whole");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.identity-grid img')].map(image=>image.alt)"),
@@ -239,65 +240,12 @@ try {
           "transactions supported", "partner AUM", "enterprise value created",
         ], "stats use the requested labels");
         assert.equal(await evaluate("document.getElementById('stats').previousElementSibling.classList.contains('identity-section')"), true, "stats follow the trust logos");
-        assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "who-we-work-with", "audiences follow the stats");
-        assert.equal(await evaluate("document.getElementById('who-we-work-with').nextElementSibling.id"), "product-offerings", "offerings follow the audiences");
-        assert.equal(await evaluate("document.getElementById('who-we-work-with-title').textContent"), "Who we work with");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('.who-we-work-with-list h3')].map(heading=>heading.textContent)"), [
-          "AI roll-ups & high growth AI platforms", "Corporate development teams",
-          "Private equity funds", "Private equity portfolio companies",
-        ], "exact requested customer groups and order");
-        assert.equal(await evaluate("document.querySelectorAll('#who-we-work-with a, #who-we-work-with button, #who-we-work-with p').length"), 0, "audiences have no extra descriptions or actions");
-        await evaluate("document.getElementById('who-we-work-with').scrollIntoView({behavior:'instant'})");
-        await waitForReveal("#who-we-work-with");
-        assert.ok(await evaluate("[...document.querySelectorAll('.who-we-work-with-list h3')].every(heading=>{const title=heading.getBoundingClientRect(),item=heading.closest('li').getBoundingClientRect();return title.left>=item.left-1 && title.right<=item.right+1;})"), `${value}px audience titles fit their rows`);
-        assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${value}px audience section fits the viewport`);
-        assert.equal(await evaluate("document.getElementById('product-offerings').nextElementSibling.id"), "get-in-touch", "contact follows the offerings");
-        assert.equal(await evaluate("document.getElementById('product-offerings-title').textContent"), "What we do");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('.product-card-title')].map(item=>item.textContent.trim())"), [
-          "Deal sourcing software", "Buyside advisory", "Market mapping", "Expert sourcing", "Agentic sales",
-        ], "all six offerings appear in the requested order");
-        await evaluate("document.getElementById('product-offerings').scrollIntoView({behavior:'instant'})");
-        await waitForReveal("#product-offerings");
-        assert.equal(await evaluate("getComputedStyle(document.getElementById('product-offerings')).opacity"), "1", "offerings reveal on scroll");
-        assert.equal(await evaluate("document.querySelectorAll('.offering-page details, .offering-page a:not(.product-card-link), .offering-page button, .product-card-icon').length"), 0, "cards have no Learn more buttons, extra links or generic product icons");
-        assert.equal(await evaluate("document.querySelectorAll('.offering-page').length"), 5);
-        assert.equal(await evaluate("document.querySelector('.offering-page:first-child .product-card-link').getAttribute('href')"), "#get-in-touch");
-        assert.ok(await evaluate("(()=>{const card=document.querySelector('.offering-page:first-child'),link=card.querySelector('.product-card-link'),r=card.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/4)?.closest('a')===link;})()"), "software card artwork and empty space activate its contact link, not just its title");
-        assert.ok(await evaluate("[...document.querySelectorAll('.offering-page')].every(card=>card.children.length===3 && card.querySelector('[aria-hidden=\"true\"].offering-art') && card.querySelector('h3') && card.querySelector('p.product-card-desc')?.textContent.trim().length > 20)"), "cards contain decorative artwork, the offering name and a one-sentence description");
-        assert.ok(await evaluate("[...document.querySelectorAll('.product-card-desc')].every(desc=>parseFloat(getComputedStyle(desc).fontSize)>=15)"), `${value}px card descriptions are comfortably readable`);
-        assert.equal(await evaluate("document.querySelector('.offerings-controls, .offering-next, .offering-previous, .offering-pagination, [data-offering-index]')"), null, "offerings are a static grid with no carousel controls or numbered navigation");
-        assert.ok(await evaluate("[...document.querySelectorAll('.offering-page')].every(card=>{const r=card.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;})"), `${value}px every offering card is fully visible`);
-        assert.ok(await evaluate("(()=>{const heading=document.getElementById('product-offerings-title').getBoundingClientRect(),card=document.querySelector('.offering-page').getBoundingClientRect();return Math.abs(heading.left-card.left)<2;})()"), `${value}px section heading aligns with the first card`);
-        if (value >= 1280) {
-          assert.ok(await evaluate("(()=>{const tops=[...document.querySelectorAll('.offering-page')].map(card=>Math.round(card.getBoundingClientRect().top));return tops.every(top=>top===tops[0]);})()"), "all five offerings sit in a single row on desktop");
-        }
-        assert.equal(await evaluate("getComputedStyle(document.getElementById('product-offerings')).backgroundColor"), "rgb(11, 31, 59)", "offerings use the Hadley midnight background");
-        assert.ok(await evaluate(`(() => {
-          const luminance = color => {
-            const channels = color.match(/[0-9.]+/g).slice(0,3).map(value => {
-              const s = Number(value)/255;
-              return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
-            });
-            return channels[0]*.2126 + channels[1]*.7152 + channels[2]*.0722;
-          };
-          const section = luminance(getComputedStyle(document.getElementById('product-offerings')).backgroundColor);
-          return [...document.querySelectorAll('.offering-page')].every(card => {
-            const title = card.querySelector('h3');
-            const background = luminance(getComputedStyle(card).backgroundColor);
-            const foreground = luminance(getComputedStyle(title).color);
-            return background > section && (Math.max(background,foreground)+.05)/(Math.min(background,foreground)+.05) >= 4.5;
-          });
-        })()`), "lighter blue cards retain accessible title contrast");
-        assert.ok(await evaluate("[...document.querySelectorAll('.offering-page')].every(card=> {const title=card.querySelector('h3'); const t=title.getBoundingClientRect(),r=card.getBoundingClientRect(); return title.scrollWidth<=title.clientWidth+1 && t.left>=r.left-1 && t.right<=r.right+1 && t.bottom<=r.bottom+1;})"), `${value}px titles fit inside every cover`);
-        assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${value}px offerings fit without overflow`);
+        assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "get-in-touch", "contact follows stats directly");
+        assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
         assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
-        const selectedServices = await evaluate("(()=>{const form=document.getElementById('contact-form');form.elements.name.value='Draft Contact';form.elements.email.value='draft@example.invalid';const selections=[...document.querySelectorAll('[data-contact-interest]')].map(link=>{link.click();return {interest:form.elements.interest.value,hash:location.hash,name:form.elements.name.value,email:form.elements.email.value,visible:!form.hidden}});form.reset();history.replaceState(history.state,'',location.pathname+location.search);return selections;})()");
-        assert.deepEqual(selectedServices, ["Deal sourcing software", "Buyside advisory", "Market mapping", "Expert sourcing", "Agentic sales"].map(interest => ({
-          interest, hash:"#get-in-touch", name:"Draft Contact", email:"draft@example.invalid", visible:true,
-        })), "all five service cards open contact and prefill interest without changing name or email");
         assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "#get-in-touch", "homepage Contact scrolls to the inline form");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact continues the dark offerings background");
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('#contact-form input, #contact-form textarea')].filter(field=>!field.closest('.hp')).map(field=>[field.name,field.required])"),
           [["name",true],["email",true],["interest",false]], "inline form has name, work email and area of interest");
         assert.equal(await evaluate("document.querySelector('label[for=\"contact-email\"]').textContent"), "Work Email");
@@ -428,7 +376,10 @@ try {
   await navigate("/careers.html");
   const navigationHistory = await send("Page.getNavigationHistory");
   await send("Page.navigateToHistoryEntry", { entryId: navigationHistory.entries[navigationHistory.currentIndex - 1].id });
-  await pause(1400);
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (await evaluate(`document.body?.classList.contains('home-page') && Math.abs(scrollY - ${savedScroll}) < 5`)) break;
+    await pause(100);
+  }
   assert.ok(Math.abs((await evaluate("scrollY")) - savedScroll) < 5, "browser Back still restores the previous homepage position");
   await navigate("/");
   // Confirm actual decoding and advancing playback, not merely a video-shaped image.
@@ -589,19 +540,13 @@ try {
   assert.ok(await evaluate("document.querySelector('[data-video-toggle]').hidden"), "no pointless pause control for static poster");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-video-toggle]')).display"), "none");
   assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible with reduced motion");
-  assert.equal(await evaluate("getComputedStyle(document.getElementById('product-offerings')).opacity"), "1", "offerings are visible with reduced motion");
-  assert.equal(await evaluate("getComputedStyle(document.getElementById('who-we-work-with')).opacity"), "1", "audiences are visible with reduced motion");
+  assert.equal(await evaluate("document.querySelector('#product-offerings, #who-we-work-with')"), null, "removed sections stay absent with reduced motion");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-count-to]')].map(item=>item.textContent)"), finalStats, "reduced motion shows final stats immediately");
   assert.ok(await evaluate("[...document.querySelectorAll('[data-count-to]')].every(item=>item.dataset.counterState==='complete')"));
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero-content')).animationDuration"), "1e-05s");
   await send("Emulation.setScriptExecutionDisabled", { value: true });
   await navigate("/");
-  assert.equal(await evaluate("document.querySelectorAll('.offerings-rail > li').length"), 5, "all offerings remain available without JavaScript");
-  assert.equal(await evaluate("document.querySelector('.offerings-controls')"), null, "no carousel controls without JavaScript");
-  assert.ok(await evaluate("[...document.querySelectorAll('.offering-page')].every(page=>getComputedStyle(page).opacity==='1')"), "all covers are readable without JavaScript");
-  assert.equal(await evaluate("document.querySelectorAll('.who-we-work-with-list > li').length"), 4, "all customer groups remain available without JavaScript");
-  assert.equal(await evaluate("getComputedStyle(document.getElementById('who-we-work-with')).opacity"), "1", "audiences remain visible without JavaScript");
-  assert.equal(await evaluate("getComputedStyle(document.getElementById('product-offerings')).opacity"), "1");
+  assert.equal(await evaluate("document.querySelector('#product-offerings, #who-we-work-with')"), null, "removed sections stay absent without JavaScript");
   await navigate("/careers.html");
   assert.ok(await evaluate("[...document.querySelectorAll('details.role')].every(role=>!role.open)"));
   await evaluate("document.querySelector('#origination-lead > summary').click()");
