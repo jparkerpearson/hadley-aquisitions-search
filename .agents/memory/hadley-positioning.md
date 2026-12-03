@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark "Get in touch" section after the stats, with three tabs: "Book time with us", "Try our free contact info lookup", and "Submit an inquiry". The inquiry tab restores the original form.
+End the homepage with a dark "Get in touch" section after the stats, with only two stacked blue bars: "Book time with us" and "Try our free contact info lookup". Do not include an inquiry option.
 
-**Why:** The user revised the Calendly-only section to explicitly request three tabs, including restoring the previous inquiry form.
+**Why:** The user rejected the tabbed design, requested blue bars, then clarified: "Actually it's just a call and lookup".
 
-**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Booking uses the supplied Calendly link; free lookup uses lookup.gethadley.com. Preserve the standalone contact page for existing links.
+**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Booking uses the supplied 20-minute Calendly link; free lookup uses lookup.gethadley.com. Do not restore tabs or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 
