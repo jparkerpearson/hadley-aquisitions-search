@@ -22,6 +22,25 @@
 .home-contact-heading { padding-top: 3px; }
 .home-contact-content { min-width: 0; }
 
+.home-contact-layout--tabs { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.home-contact-layout--tabs .contact-title { max-width: none; font-size: clamp(46px, 7vw, 80px); }
+.home-contact-layout--tabs .home-contact-content { max-width: none; }
+.contact-tabs { display: grid; grid-template-columns: 1fr 1.5fr 1fr; border-bottom: 1px solid var(--contact-border); }
+.contact-tabs[hidden], .contact-panel[hidden] { display: none; }
+.contact-tabs button {
+  min-height: 64px; padding: 16px 12px; border: 0; border-bottom: 3px solid transparent;
+  background: transparent; color: var(--contact-muted); font: 500 16px/1.4 var(--sans);
+  cursor: pointer;
+}
+.contact-tabs button[aria-selected="true"] { color: var(--ivory); border-bottom-color: var(--sky); }
+.contact-tabs button:hover { background: rgba(132, 182, 244, .08); }
+.contact-tabs button:focus-visible, .contact-panel:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+.contact-panel { padding-top: 32px; max-width: 560px; min-height: 140px; }
+@media (max-width: 700px) {
+  .contact-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-tabs button { padding: 12px 6px; font-size: 13px; }
+}
+
 .booking-link {
   display: flex;
   align-items: center;
