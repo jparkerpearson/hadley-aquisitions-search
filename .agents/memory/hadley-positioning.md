@@ -9,7 +9,7 @@ Use "Hadley" for app wording and browser tab titles, but show the original "Hadl
 
 **How to apply:** Keep Hadley in metadata, tab titles, and notification copy. Use Hadley AI logo artwork and matching accessible labels on the logo links.
 
-The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup wording. The user-approved "Try the tech" button may link to https://lookup.gethadley.com.
+The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup wording. The user subsequently requested removing the "Try the tech" button; do not restore it.
 
 **Why:** The user requested this first-three ordering and subsequently asked to remove all owner cell phone number links and references. They also asked to remove the descriptions and Learn more controls, then suggested a dark blue section with lighter blue cards using investment-site references.
 
