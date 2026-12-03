@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark inline contact form after the stats, rather than a separate white "Get in touch" button section.
+End the homepage with a dark "Get in touch" section after the stats, linking to the user's Calendly booking page instead of an inline contact form.
 
-**Why:** The user said the white area around the button looked weird and explicitly chose the dark inline form so visitors can scroll straight into it.
+**Why:** The user preferred a dark contact section and subsequently explicitly requested replacing its form with their Calendly link.
 
-**How to apply:** Keep the form dark and let homepage Contact navigation scroll to it. Keep the form minimal and use an integrated submit action, not an isolated pale button. Preserve the standalone contact page for existing links.
+**How to apply:** Keep the section dark and let homepage Contact navigation scroll to the booking link. Preserve the standalone contact page for existing links.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 

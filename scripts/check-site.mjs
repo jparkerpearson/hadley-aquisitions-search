@@ -244,20 +244,13 @@ try {
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
         assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "#get-in-touch", "homepage Contact scrolls to the inline form");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('#contact-form input, #contact-form textarea')].filter(field=>!field.closest('.hp')).map(field=>[field.name,field.required])"),
-          [["name",true],["email",true],["interest",false]], "inline form has name, work email and area of interest");
-        assert.equal(await evaluate("document.querySelector('label[for=\"contact-email\"]').textContent"), "Work Email");
-        assert.equal(await evaluate("document.querySelector('label[for=\"contact-interest\"]').textContent"), "Area of Interest");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-submit')).backgroundColor"), "rgb(30, 75, 155)", "approved full-width Send uses Hadley blue");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-name')).backgroundColor"), "rgba(0, 0, 0, 0)", "approved form uses transparent underlined fields");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-name')).borderBottomWidth"), "1px", "field underline remains visible");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('.home-contact .contact-fields')).gridTemplateColumns.split(' ').length"), 1, "contact fields stay in one narrow column");
-        assert.ok(await evaluate("Math.abs(document.getElementById('contact-submit').getBoundingClientRect().width-document.getElementById('contact-name').getBoundingClientRect().width)<1"), "submit action aligns with the field width");
-        assert.ok(await evaluate(`(()=>{const heading=document.querySelector('.home-contact-heading').getBoundingClientRect(),form=document.getElementById('contact-form').getBoundingClientRect();return ${value}>700 ? form.left>=heading.right : form.top>=heading.bottom;})()`), `${value}px contact uses the approved responsive split layout`);
+        assert.equal(await evaluate("document.querySelector('#contact-form')"), null, "Calendly replaces the homepage form");
+        assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/30min");
+        assert.ok(await evaluate(`(()=>{const heading=document.querySelector('.home-contact-heading').getBoundingClientRect(),link=document.querySelector('.booking-link').getBoundingClientRect();return ${value}>700 ? link.left>=heading.right : link.top>=heading.bottom;})()`), `${value}px booking link uses the responsive split layout`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");
         await waitForReveal("#get-in-touch");
         assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible on scroll");
-        assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-submit')].filter(field=>!field.closest('.hp')).every(field=>{const r=field.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;})"), `${value}px inline form fits`);
+        assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth && r.left>=0 && r.right<=innerWidth && r.height>=44;})()"), `${value}px booking link fits`);
         assert.equal(await evaluate("document.querySelector('#how-it-works, #offerings, .offer-card')"), null, "process section and service cards are removed");
         assert.equal(await evaluate("document.querySelector('main > section:last-of-type').id"), "get-in-touch", "contact remains the final content section");
         assert.equal(await evaluate("document.getElementById('get-in-touch').nextElementSibling"), null, "Get in touch finishes the page without a lookup promotion");
@@ -366,7 +359,7 @@ try {
   await evaluate("document.querySelector('.home-nav .nav-cta').click()");
   await pause(900);
   assert.equal(await evaluate("location.pathname"), "/", "homepage Contact keeps visitors on the homepage");
-  assert.equal(await evaluate("document.querySelector('#contact-form').hidden"), false);
+  assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/30min");
   await navigate("/");
   await evaluate("document.getElementById('identity-title').scrollIntoView({behavior:'instant'})");
   await pause(250);
@@ -477,7 +470,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#apply-success').hidden"), false);
   assert.equal(intercepted, 2, "two mocked submissions, none sent to live service");
 
-  for (const contactRoute of ["/#get-in-touch", "/contact.html"]) {
+  for (const contactRoute of ["/contact.html"]) {
     contactRequests = 0;
     contactReply = { status: 422, body: { error: "Check your email.", fields: { email: "Test email error" } } };
     await navigate(contactRoute);
@@ -552,8 +545,8 @@ try {
   await navigate("/");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-count-to]')].map(item=>item.textContent)"), finalStats, "all stats remain readable without JavaScript");
   assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').getAttribute('href')"), "#get-in-touch", "contact section link works without JavaScript");
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-form')).display"), "none", "no-JS inline form cannot leak details through a GET submission");
-  assert.ok(await evaluate("document.querySelector('noscript').textContent.includes('requires JavaScript')"), "no-JS inline form limitation is explicit");
+  assert.equal(await evaluate("document.querySelector('#contact-form')"), null, "homepage form stays removed without JavaScript");
+  assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/30min", "booking link works without JavaScript");
   assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is readable without JavaScript");
   assert.equal(await evaluate("document.querySelector('#how-it-works, #offerings, .offer-card')"), null, "removed sections do not return without JavaScript");
   assert.ok(await evaluate("getComputedStyle(document.querySelector('.identity-section')).opacity === '1'"), "identity section readable without JavaScript");

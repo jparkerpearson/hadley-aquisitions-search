@@ -22,6 +22,24 @@
 .home-contact-heading { padding-top: 3px; }
 .home-contact-content { min-width: 0; }
 
+.booking-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding: 18px 24px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: var(--ivory);
+  font: 500 16px/1.4 var(--sans);
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+.booking-link:hover { background: var(--slate); }
+.booking-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+
 .home-contact .contact-title {
   max-width: 440px;
   margin: 0;
