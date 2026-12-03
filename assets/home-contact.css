@@ -22,7 +22,7 @@
 .home-contact-heading { padding-top: 3px; }
 .home-contact-content { min-width: 0; }
 
-.home-contact-layout--links { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.home-contact-layout--links { align-items: center; }
 .home-contact-layout--links .home-contact-content { max-width: 700px; width: 100%; }
 .contact-links { display: grid; gap: 16px; }
 

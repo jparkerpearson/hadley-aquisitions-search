@@ -249,7 +249,7 @@ try {
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min", "https://lookup.gethadley.com"]);
         assert.ok(await evaluate("(()=>{const links=[...document.querySelectorAll('.contact-links a')];return links.every((a,i)=>{const r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && getComputedStyle(a).backgroundColor==='rgb(30, 75, 155)' && (!i || r.top>=links[i-1].getBoundingClientRect().bottom);});})()"), "two blue bars stack and fit the screen");
         assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
-        assert.ok(await evaluate("(()=>{const heading=document.querySelector('.home-contact-heading').getBoundingClientRect(),link=document.querySelector('.booking-link').getBoundingClientRect();return link.top>=heading.bottom;})()"), `${value}px booking link sits beneath heading`);
+        assert.ok(await evaluate(`(()=>{const heading=document.querySelector('.home-contact-heading').getBoundingClientRect(),links=document.querySelector('.contact-links').getBoundingClientRect();return ${value}>700 ? links.left>=heading.right : links.top>=heading.bottom;})()`), `${value}px contact links sit beside the heading when space allows and below on mobile`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");
         await waitForReveal("#get-in-touch");
         assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible on scroll");

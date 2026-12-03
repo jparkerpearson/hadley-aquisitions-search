@@ -141,7 +141,7 @@ End the homepage with a dark "Get in touch" section after the stats, with only t
 
 **Why:** The user rejected the tabbed design, requested blue bars, then clarified: "Actually it's just a call and lookup".
 
-**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Booking uses the supplied 20-minute Calendly link; free lookup uses lookup.gethadley.com. Do not restore tabs or the inquiry bar.
+**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Put the two bars to the right of the heading when there is space, stacking below on mobile. Booking uses the supplied 20-minute Calendly link; free lookup uses lookup.gethadley.com. Do not restore tabs or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 
