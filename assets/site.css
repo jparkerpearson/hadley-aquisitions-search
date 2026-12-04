@@ -153,7 +153,7 @@ body.home-page > nav.home-nav.is-scrolled .nav-cta:hover { color:var(--slate); }
 @media (min-width:801px) {
   .identity-grid { grid-template-columns:repeat(8,minmax(0,1fr)); }
   .identity-mark { grid-column:span 2; }
-  .identity-mark:nth-child(5) { grid-column:2 / span 2; }
+  .identity-mark:nth-child(9) { grid-column:2 / span 2; }
 }
 .stats-section { padding:70px clamp(24px,8vw,128px) 20px; background:var(--ivory); }
 .stats-list {

@@ -89,11 +89,11 @@ Homepage reloads should start at the mountain hero, not restore a position halfw
 
 The user supplied company and university logos for a section originally titled "Who we are," then asked to replace that heading with "We are the best, trusted by the best." They later asked to remove the Y Combinator (YC) logo. They did not specify the individual affiliations represented by the other logos.
 
-The approved selection is now J.P. Morgan, Blackstone, Flybridge, RBC, Citadel, Goldman Sachs, Morgan Stanley, and Galaxy Service Partners only.
+The approved selection is now J.P. Morgan, Blackstone, Flybridge, RBC, Citadel, Goldman Sachs, Morgan Stanley, Scale AI, Y Combinator, Google, and Rippling. Galaxy Service Partners remains removed.
 
-**Why:** The user explicitly supplied the heading and narrowed the logo selection to these eight, but did not identify the organizations as customers, partners, or former employers.
+**Why:** The user supplied the heading and logo selection, removed Galaxy, then explicitly requested adding Scale AI, Y Combinator, Google, and Rippling. They did not identify the affiliations.
 
-**How to apply:** Use the user's requested heading exactly and keep only their approved logo selection; do not restore the removed university, technology, or investor-program logos. Ask for confirmation before adding more specific affiliation claims or relabeling these as client logos.
+**How to apply:** Use the user's requested heading exactly and keep their approved selection. Do not restore removed universities or Galaxy. Ask before adding more specific affiliation claims or relabeling these as client logos.
 
 The user wants consistently sized logos with genuinely transparent backgrounds, not white rectangles or dark background cards.
 
