@@ -241,7 +241,7 @@ try {
         assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
         assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch", "heading itself is the booking link");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
-        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "#get-in-touch", "homepage Contact scrolls to the inline form");
+        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "homepage Contact opens Calendly");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
         assert.equal(await evaluate("document.querySelector('[role=tab], #contact-form')"), null, "homepage uses direct links, not tabs or an inline form");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch"]);
@@ -304,7 +304,7 @@ try {
         await evaluate("document.querySelectorAll('details.role > summary').forEach(summary=>summary.click())");
         assert.ok(await evaluate("[...document.querySelectorAll('details.role')].every(role=>!role.open)"), "each role collapses again");
         assert.ok(await evaluate("(()=>{const r=document.querySelector('body > nav .logo').getBoundingClientRect();return Math.abs((r.left+r.right)/2-document.documentElement.clientWidth/2)<2})()"), "careers logo is centered like the homepage");
-        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "contact.html");
+        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min");
         await navigate("/contact.html");
         assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${value}px contact has no overflow`);
         assert.equal(await evaluate("document.querySelector('#contact-form').hidden"), false);
@@ -358,9 +358,7 @@ try {
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: noStatsObserver.identifier });
   await navigate("/#get-in-touch");
   assert.ok(await evaluate("scrollY > 300"), "direct section links still reach their target");
-  await evaluate("document.querySelector('.home-nav .nav-cta').click()");
-  await pause(900);
-  assert.equal(await evaluate("location.pathname"), "/", "homepage Contact keeps visitors on the homepage");
+  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').href"), "https://calendly.com/david-gethadley/20min", "Contact uses the same booking destination");
   assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
   await navigate("/");
   await evaluate("document.getElementById('identity-title').scrollIntoView({behavior:'instant'})");
@@ -546,7 +544,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#origination-lead').open"), true, "native job descriptions expand without JavaScript");
   await navigate("/");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-count-to]')].map(item=>item.textContent)"), finalStats, "all stats remain readable without JavaScript");
-  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').getAttribute('href')"), "#get-in-touch", "contact section link works without JavaScript");
+  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "Contact booking link works without JavaScript");
   assert.equal(await evaluate("document.querySelector('#contact-form')"), null, "homepage has no inquiry form");
   assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min", "booking link works without JavaScript");
   assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is readable without JavaScript");

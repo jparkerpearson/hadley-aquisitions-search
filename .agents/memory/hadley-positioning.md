@@ -141,7 +141,7 @@ End the homepage with a dark section after the stats containing large "Get in to
 
 **Why:** The user revised the centered button to request "get in touch" in the old format, clickable to reach the book-a-call form.
 
-**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Make the large heading a real link to the supplied 20-minute Calendly page. Do not restore tabs, lookup, or the inquiry bar.
+**How to apply:** Keep the section dark. Both header Contact links and the large heading must open the same supplied 20-minute Calendly page directly. Do not restore tabs, lookup, or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 
