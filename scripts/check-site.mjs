@@ -248,7 +248,7 @@ try {
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min"]);
         assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(a).fontSize)>=42;})()"), "large text booking link fits without a blue button");
         assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
-        assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect();return Math.abs(r.left+r.width/2-innerWidth/2)<2;})()"), `${value}px booking button is centered`);
+        assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect(),section=document.getElementById('get-in-touch').getBoundingClientRect();return Math.abs(r.left+r.width/2-(section.left+section.width/2))<2;})()"), `${value}px booking link is centered in its section`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");
         await waitForReveal("#get-in-touch");
         assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible on scroll");
