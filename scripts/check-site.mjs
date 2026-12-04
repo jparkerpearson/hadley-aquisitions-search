@@ -239,14 +239,14 @@ try {
         assert.equal(await evaluate("document.getElementById('stats').previousElementSibling.classList.contains('identity-section')"), true, "stats follow the trust logos");
         assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "get-in-touch", "contact follows stats directly");
         assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
-        assert.equal(await evaluate("document.querySelector('#get-in-touch h2')"), null, "booking section has no heading");
+        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch", "heading itself is the booking link");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
         assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "#get-in-touch", "homepage Contact scrolls to the inline form");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
         assert.equal(await evaluate("document.querySelector('[role=tab], #contact-form')"), null, "homepage uses direct links, not tabs or an inline form");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.childNodes[0].textContent.trim())"), ["Book a call"]);
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch"]);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min"]);
-        assert.ok(await evaluate("(()=>{const r=document.querySelector('.contact-links a').getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && getComputedStyle(document.querySelector('.contact-links a')).backgroundColor==='rgb(30, 75, 155)';})()"), "blue booking bar fits the screen");
+        assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(a).fontSize)>=42;})()"), "large text booking link fits without a blue button");
         assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
         assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect();return Math.abs(r.left+r.width/2-innerWidth/2)<2;})()"), `${value}px booking button is centered`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");

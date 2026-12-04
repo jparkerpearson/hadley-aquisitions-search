@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark section after the stats containing only one centered blue "Book a call" button, without a large "Get in touch" heading. Do not include lookup or inquiry options.
+End the homepage with a dark section after the stats containing large "Get in touch" text in the old heading style, itself linking to the Calendly booking page. Do not include a separate blue button, lookup, or inquiry options.
 
-**Why:** After removing lookup, the user explicitly selected "Use centered button only" when asked whether to retain the heading and side-by-side layout.
+**Why:** The user revised the centered button to request "get in touch" in the old format, clickable to reach the book-a-call form.
 
-**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Center the button at all screen sizes using the supplied 20-minute Calendly link. Do not restore the heading, tabs, lookup, or inquiry bar.
+**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Make the large heading a real link to the supplied 20-minute Calendly page. Do not restore tabs, lookup, or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 

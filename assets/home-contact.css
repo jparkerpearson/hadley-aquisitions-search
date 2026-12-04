@@ -26,7 +26,6 @@
 .home-contact-layout--links .home-contact-content { max-width: 700px; width: 100%; }
 .contact-links { display: grid; gap: 16px; }
 .home-contact--booking .contact-links { display: flex; justify-content: center; }
-.home-contact--booking .booking-link { justify-content: center; min-width: min(100%, 240px); max-width: 100%; }
 
 .booking-link {
   display: flex;
@@ -45,6 +44,21 @@
 }
 .booking-link:hover { background: var(--slate); }
 .booking-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+.home-contact .booking-heading-link {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  text-align: center;
+}
+.home-contact .booking-heading-link:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .12em;
+}
 
 .home-contact .contact-title {
   max-width: 440px;
