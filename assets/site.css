@@ -104,6 +104,14 @@ body.home-page > nav.home-nav.is-scrolled .nav-cta:hover { color:var(--slate); }
   margin:0; max-width:1000px; color:var(--ivory); font-size:clamp(42px,6.2vw,84px);
   font-weight:300; line-height:1.04; letter-spacing:-.045em;
 }
+.hero-contact-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:32px;
+  margin-top:32px; padding:18px 26px; min-height:52px;
+  background:#254f9f; color:var(--ivory); border-radius:4px;
+  font-size:18px; text-decoration:none;
+}
+.hero-contact-button:hover { background:#3061b9; }
+.hero-contact-button:focus-visible { outline:2px solid var(--ivory); outline-offset:4px; }
 .hero-video-toggle {
   position:absolute; z-index:3; right:clamp(20px,4vw,56px); bottom:22px;
   width:44px; height:44px; padding:0; border:0; background:transparent;

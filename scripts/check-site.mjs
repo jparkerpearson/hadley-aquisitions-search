@@ -182,6 +182,8 @@ try {
         assert.equal(await evaluate("document.querySelector('.hero-lookup-button, .lookup-bottom, a[href*=\"lookup.hadleypartners.org\"]')"), null, "phone lookup links are removed");
         assert.doesNotMatch(await evaluate("document.body.textContent"), /cell phone/i, "phone-number marketing copy is removed");
         assert.equal(await evaluate("document.querySelector('.hero-tech-button')"), null, "Try the tech button is removed");
+        assert.equal(await evaluate("document.querySelector('.hero-contact-button').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "hero Get in touch opens the booking calendar");
+        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-contact-button').getBoundingClientRect(),title=document.querySelector('#hero-title').getBoundingClientRect();return button.top>=title.bottom && button.left>=0 && button.right<=innerWidth && button.height>=44;})()"), "hero contact button sits below the tagline and fits");
         const navAppearance = "()=>{const nav=document.querySelector('.home-nav');const styles=['color','backgroundColor','fontSize','fontWeight','letterSpacing','textTransform','paddingLeft','paddingRight'];const read=(selector)=>{const computed=getComputedStyle(nav.querySelector(selector));return Object.fromEntries(styles.map(key=>[key,computed[key]]))};return {careers:read('.nav-link'),contact:read('.nav-cta')}}";
         await evaluate("scrollTo({top:0,behavior:'instant'})");
         await pause(250);
