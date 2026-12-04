@@ -225,8 +225,8 @@ try {
         assert.equal(await evaluate("getComputedStyle(document.documentElement).scrollSnapType"), "none", "ordinary scrolling is not snapped");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('.identity-section')).animationName"), "none", "large proof section is not animated as a whole");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.identity-grid img')].map(image=>image.alt)"),
-          ["J.P. Morgan", "Blackstone", "Flybridge", "RBC", "Citadel", "Goldman Sachs", "Morgan Stanley", "Scale AI", "Y Combinator", "Google", "Rippling"],
-          "all eleven requested logos appear, in order");
+          ["J.P. Morgan", "Blackstone", "Citadel", "Goldman Sachs", "Morgan Stanley", "Scale AI", "Y Combinator", "Google", "Rippling"],
+          "all nine requested logos appear, without RBC or Flybridge");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-grid img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.trim())"), "identity logos load with accessible names");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-mark')].every(mark=>getComputedStyle(mark).backgroundColor==='rgba(0, 0, 0, 0)')"), "logos have no colored background cards");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-grid img')].every(image=>{const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d');context.drawImage(image,0,0);return context.getImageData(0,0,1,1).data[3]===0})"), "each logo image has real transparent outer pixels");

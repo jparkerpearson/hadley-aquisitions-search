@@ -151,9 +151,7 @@ body.home-page > nav.home-nav.is-scrolled .nav-cta:hover { color:var(--slate); }
 .identity-mark--featured { padding-block:16px; }
 .identity-mark--wide { padding-inline:var(--logo-padding-inline,6px); }
 @media (min-width:801px) {
-  .identity-grid { grid-template-columns:repeat(8,minmax(0,1fr)); }
-  .identity-mark { grid-column:span 2; }
-  .identity-mark:nth-child(9) { grid-column:2 / span 2; }
+  .identity-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 .stats-section { padding:70px clamp(24px,8vw,128px) 20px; background:var(--ivory); }
 .stats-list {
