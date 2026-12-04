@@ -45,19 +45,19 @@
 .booking-link:hover { background: var(--slate); }
 .booking-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
 .home-contact .booking-heading-link {
-  display: block;
-  padding: 0;
+  display: inline-flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 18px 26px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
-  font: inherit;
+  border-radius: 4px;
+  background: #254f9f;
+  font: 400 18px/1.6 var(--sans);
+  letter-spacing: normal;
   text-align: center;
 }
 .home-contact .booking-heading-link:hover {
-  background: transparent;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .12em;
+  background: #3061b9;
 }
 
 .home-contact .contact-title {

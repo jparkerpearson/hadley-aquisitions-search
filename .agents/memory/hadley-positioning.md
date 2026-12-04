@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark section after the stats containing large "Get in touch" text in the old heading style, itself linking to the Calendly booking page. Do not include a separate blue button, lookup, or inquiry options.
+End the homepage with a dark section after the stats containing a centered blue "Get in touch" button linking to the Calendly booking page. Also keep a matching button near the bottom of the hero video.
 
-**Why:** The user revised the centered button to request "get in touch" in the old format, clickable to reach the book-a-call form.
+**Why:** The user subsequently requested that the lower large text look like a button as well, after adding a hero button and moving it close to the bottom of the video.
 
-**How to apply:** Keep the section dark. Both header Contact links and the large heading must open the same supplied 20-minute Calendly page directly. Do not restore tabs, lookup, or the inquiry bar.
+**How to apply:** Keep the section dark. Header Contact links and both buttons must open the same supplied 20-minute Calendly page directly. Do not restore tabs, lookup, or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 

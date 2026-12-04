@@ -183,7 +183,7 @@ try {
         assert.doesNotMatch(await evaluate("document.body.textContent"), /cell phone/i, "phone-number marketing copy is removed");
         assert.equal(await evaluate("document.querySelector('.hero-tech-button')"), null, "Try the tech button is removed");
         assert.equal(await evaluate("document.querySelector('.hero-contact-button').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "hero Get in touch opens the booking calendar");
-        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-contact-button').getBoundingClientRect(),title=document.querySelector('#hero-title').getBoundingClientRect();return button.top>=title.bottom && button.left>=0 && button.right<=innerWidth && button.height>=44;})()"), "hero contact button sits below the tagline and fits");
+        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-contact-button').getBoundingClientRect(),title=document.querySelector('#hero-title').getBoundingClientRect(),hero=document.querySelector('.hero').getBoundingClientRect();return button.top>=title.bottom && button.left>=0 && button.right<=innerWidth && button.height>=44 && hero.bottom-button.bottom<=80;})()"), "hero contact button sits near the bottom of the video, below the tagline, and fits");
         const navAppearance = "()=>{const nav=document.querySelector('.home-nav');const styles=['color','backgroundColor','fontSize','fontWeight','letterSpacing','textTransform','paddingLeft','paddingRight'];const read=(selector)=>{const computed=getComputedStyle(nav.querySelector(selector));return Object.fromEntries(styles.map(key=>[key,computed[key]]))};return {careers:read('.nav-link'),contact:read('.nav-cta')}}";
         await evaluate("scrollTo({top:0,behavior:'instant'})");
         await pause(250);
@@ -241,15 +241,16 @@ try {
         assert.equal(await evaluate("document.getElementById('stats').previousElementSibling.classList.contains('identity-section')"), true, "stats follow the trust logos");
         assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "get-in-touch", "contact follows stats directly");
         assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
-        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch", "heading itself is the booking link");
+        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch ↗", "contact section contains the booking button");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
         assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "homepage Contact opens Calendly");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
         assert.equal(await evaluate("document.querySelector('[role=tab], #contact-form')"), null, "homepage uses direct links, not tabs or an inline form");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch"]);
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch ↗"]);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min"]);
-        assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && getComputedStyle(a).backgroundColor==='rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(a).fontSize)>=42;})()"), "large text booking link fits without a blue button");
+        assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && parseFloat(getComputedStyle(a).fontSize)===18;})()"), "booking button fits with readable text");
         assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('.booking-heading-link')).backgroundColor"), "rgb(37, 79, 159)", "lower contact link has a blue button background");
         assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect(),section=document.getElementById('get-in-touch').getBoundingClientRect();return Math.abs(r.left+r.width/2-(section.left+section.width/2))<2;})()"), `${value}px booking link is centered in its section`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");
         await waitForReveal("#get-in-touch");
@@ -430,7 +431,7 @@ try {
   await pause(300);
   assert.equal(await evaluate("document.querySelector('.hero-video').paused"), false, "visible video resumes");
   await evaluate("document.querySelector('[data-test-spacer]').remove()");
-  assert.equal(await evaluate("document.querySelector('h1').textContent"), "We help AI-native service companies grow via acquisition");
+  assert.equal(await evaluate("document.querySelector('h1').textContent"), "We help AI platforms grow by acquiring legacy businesses");
   assert.equal(await evaluate("document.querySelector('.hero-positioning')"), null);
   assert.equal(await evaluate("document.querySelector('audio, .audio-section, #voicemail-heading')"), null, "voicemail listening section was removed");
   assert.equal(await evaluate("document.body.textContent.includes('Voicemail sample coming soon.')"), false, "no voicemail placeholder remains");
