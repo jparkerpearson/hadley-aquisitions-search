@@ -15,7 +15,7 @@ The user's offerings start with Deal sourcing software, Buyside advisory, and Ma
 
 **How to apply:** Preserve this business positioning, but do not restore the removed homepage offerings section. Keep Hadley's blue branding rather than adopting the earlier reference's green/serif styling.
 
-Below the trust logos, show the user's figures: "100+ transactions supported", "$500B+ partner AUM", and "$1B+ enterprise value created".
+Below the trust logos, show the user's figures: "100+ transactions supported", "$500B+ partner valuation", and "$1B+ enterprise value created".
 
 **Why:** The user asked for these three stats to count up as visitors scroll.
 
@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark "Get in touch" section after the stats, with only two stacked blue bars: "Book time with us" and "Try our free contact info lookup". Do not include an inquiry option.
+End the homepage with a dark "Get in touch" section after the stats, with only a blue "Book time with us" link. Do not include lookup or inquiry options.
 
-**Why:** The user rejected the tabbed design, requested blue bars, then clarified: "Actually it's just a call and lookup".
+**Why:** The user rejected the tabbed design, initially kept call and lookup bars, then explicitly requested removing the contact lookup link.
 
-**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Put the two bars to the right of the heading when there is space, stacking below on mobile. Booking uses the supplied 20-minute Calendly link; free lookup uses lookup.gethadley.com. Do not restore tabs or the inquiry bar.
+**How to apply:** Keep the section dark and let homepage Contact navigation scroll to it. Put the booking bar to the right of the heading when there is space, below on mobile. Use the supplied 20-minute Calendly link. Do not restore tabs, lookup, or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 
