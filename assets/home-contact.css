@@ -25,6 +25,8 @@
 .home-contact-layout--links { align-items: center; }
 .home-contact-layout--links .home-contact-content { max-width: 700px; width: 100%; }
 .contact-links { display: grid; gap: 16px; }
+.home-contact--booking .contact-links { display: flex; justify-content: center; }
+.home-contact--booking .booking-link { justify-content: center; min-width: min(100%, 240px); max-width: 100%; }
 
 .booking-link {
   display: flex;
