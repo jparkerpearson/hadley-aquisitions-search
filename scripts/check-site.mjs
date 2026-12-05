@@ -241,12 +241,13 @@ try {
         assert.equal(await evaluate("document.getElementById('stats').previousElementSibling.classList.contains('identity-section')"), true, "stats follow the trust logos");
         assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "get-in-touch", "contact follows stats directly");
         assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
-        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch ↗", "contact section contains the booking button");
+        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent.trim()"), "Get in touch", "contact section contains the booking button");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
         assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "homepage Contact opens Calendly");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
         assert.equal(await evaluate("document.querySelector('[role=tab], #contact-form')"), null, "homepage uses direct links, not tabs or an inline form");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch ↗"]);
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch"]);
+        assert.equal(await evaluate("document.querySelectorAll('.hero-contact-button svg[aria-hidden=\"true\"], .booking-heading-link svg[aria-hidden=\"true\"]').length"), 2, "contact buttons use drawn icons instead of emoji characters");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min"]);
         assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && parseFloat(getComputedStyle(a).fontSize)===18;})()"), "booking button fits with readable text");
         assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
