@@ -183,10 +183,10 @@ try {
       assert.equal(await evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(250, 251, 253)");
       if (path === "/") {
         assert.equal(await evaluate("document.querySelector('.hero-lookup-button, .lookup-bottom, a[href*=\"lookup.hadleypartners.org\"]')"), null, "phone lookup links are removed");
-        assert.doesNotMatch(await evaluate("document.body.textContent"), /cell phone|contact info lookup/i, "phone lookup copy is removed");
-        assert.equal(await evaluate("document.querySelector('.hero-tech-button').href"), "https://lookup.gethadley.com/");
-        assert.equal(await evaluate("document.querySelector('.hero-tech-button span').textContent"), "Try the tech");
-        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-tech-button').getBoundingClientRect(),heading=document.querySelector('.hero h1').getBoundingClientRect();return button.top>heading.bottom && button.height>=44 && button.left>=0 && button.right<=innerWidth;})()"), `${value}px Try the tech button fits beneath the headline`);
+        assert.doesNotMatch(await evaluate("document.body.textContent"), /cell phone/i, "phone-number marketing copy is removed");
+        assert.equal(await evaluate("document.querySelector('.hero-tech-button')"), null, "Try the tech button is removed");
+        assert.equal(await evaluate("document.querySelector('.hero-contact-button').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "hero Get in touch opens the booking calendar");
+        assert.ok(await evaluate("(()=>{const button=document.querySelector('.hero-contact-button').getBoundingClientRect(),title=document.querySelector('#hero-title').getBoundingClientRect(),hero=document.querySelector('.hero').getBoundingClientRect();return button.top>=title.bottom && button.left>=0 && button.right<=innerWidth && button.height>=44 && hero.bottom-button.bottom<=80;})()"), "hero contact button sits near the bottom of the video, below the tagline, and fits");
         const navAppearance = "()=>{const nav=document.querySelector('.home-nav');const styles=['color','backgroundColor','fontSize','fontWeight','letterSpacing','textTransform','paddingLeft','paddingRight'];const read=(selector)=>{const computed=getComputedStyle(nav.querySelector(selector));return Object.fromEntries(styles.map(key=>[key,computed[key]]))};return {careers:read('.nav-link'),contact:read('.nav-cta')}}";
         await evaluate("scrollTo({top:0,behavior:'instant'})");
         await pause(250);
@@ -230,9 +230,8 @@ try {
         assert.equal(await evaluate("getComputedStyle(document.documentElement).scrollSnapType"), "none", "ordinary scrolling is not snapped");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('.identity-section')).animationName"), "none", "large proof section is not animated as a whole");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.identity-grid img')].map(image=>image.alt)"),
-          ["J.P. Morgan", "Blackstone", "Flybridge", "RBC", "Citadel", "Goldman Sachs", "Morgan Stanley"],
-          "only the seven requested logos appear, in order");
-        assert.equal(await evaluate("document.querySelector('.identity-grid img[alt=\"Y Combinator\"]')"), null, "Y Combinator logo removed");
+          ["J.P. Morgan", "Blackstone", "Citadel", "Goldman Sachs", "Morgan Stanley", "Scale AI", "Y Combinator", "Google", "Rippling"],
+          "all nine requested logos appear, without RBC or Flybridge");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-grid img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.trim())"), "identity logos load with accessible names");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-mark')].every(mark=>getComputedStyle(mark).backgroundColor==='rgba(0, 0, 0, 0)')"), "logos have no colored background cards");
         assert.ok(await evaluate("[...document.querySelectorAll('.identity-grid img')].every(image=>{const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d');context.drawImage(image,0,0);return context.getImageData(0,0,1,1).data[3]===0})"), "each logo image has real transparent outer pixels");
@@ -240,29 +239,27 @@ try {
         assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${value}px logo grid fits`);
         assert.equal(await evaluate("getComputedStyle(document.querySelector('.identity-section')).opacity"), "1", "scroll entrance finishes visibly");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.stat-label')].map(item=>item.textContent)"), [
-          "transactions supported", "partner AUM", "enterprise value created",
+          "transactions supported", "partner valuation", "enterprise value created",
         ], "stats use the requested labels");
         assert.equal(await evaluate("document.getElementById('stats').previousElementSibling.classList.contains('identity-section')"), true, "stats follow the trust logos");
         assert.equal(await evaluate("document.getElementById('stats').nextElementSibling.id"), "get-in-touch", "contact follows stats directly");
         assert.equal(await evaluate("document.querySelector('#who-we-work-with, #product-offerings, .offerings-book, [data-contact-interest]')"), null, "audience and offering sections are entirely removed");
-        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent"), "Get in touch");
+        assert.equal(await evaluate("document.querySelector('#get-in-touch h2').textContent.trim()"), "Get in touch", "contact section contains the booking button");
         assert.equal(await evaluate("document.querySelector('.contact-cta-button')"), null, "standalone contact button is removed");
-        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "#get-in-touch", "homepage Contact scrolls to the inline form");
+        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "homepage Contact opens Calendly");
         assert.equal(await evaluate("getComputedStyle(document.querySelector('#get-in-touch')).backgroundColor"), "rgb(11, 31, 59)", "contact keeps its dark background");
-        assert.deepEqual(await evaluate("[...document.querySelectorAll('#contact-form input, #contact-form textarea')].filter(field=>!field.closest('.hp')).map(field=>[field.name,field.required])"),
-          [["name",true],["email",true],["interest",false]], "inline form has name, work email and area of interest");
-        assert.equal(await evaluate("document.querySelector('label[for=\"contact-email\"]').textContent"), "Work Email");
-        assert.equal(await evaluate("document.querySelector('label[for=\"contact-interest\"]').textContent"), "Area of Interest");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-submit')).backgroundColor"), "rgb(30, 75, 155)", "approved full-width Send uses Hadley blue");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-name')).backgroundColor"), "rgba(0, 0, 0, 0)", "approved form uses transparent underlined fields");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-name')).borderBottomWidth"), "1px", "field underline remains visible");
-        assert.equal(await evaluate("getComputedStyle(document.querySelector('.home-contact .contact-fields')).gridTemplateColumns.split(' ').length"), 1, "contact fields stay in one narrow column");
-        assert.ok(await evaluate("Math.abs(document.getElementById('contact-submit').getBoundingClientRect().width-document.getElementById('contact-name').getBoundingClientRect().width)<1"), "submit action aligns with the field width");
-        assert.ok(await evaluate(`(()=>{const heading=document.querySelector('.home-contact-heading').getBoundingClientRect(),form=document.getElementById('contact-form').getBoundingClientRect();return ${value}>700 ? form.left>=heading.right : form.top>=heading.bottom;})()`), `${value}px contact uses the approved responsive split layout`);
+        assert.equal(await evaluate("document.querySelector('[role=tab], #contact-form')"), null, "homepage uses direct links, not tabs or an inline form");
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.textContent.trim())"), ["Get in touch"]);
+        assert.equal(await evaluate("document.querySelectorAll('.hero-contact-button svg[aria-hidden=\"true\"], .booking-heading-link svg[aria-hidden=\"true\"]').length"), 2, "contact buttons use drawn icons instead of emoji characters");
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.contact-links a')].map(a=>a.getAttribute('href'))"), ["https://calendly.com/david-gethadley/20min"]);
+        assert.ok(await evaluate("(()=>{const a=document.querySelector('.contact-links a'),r=a.getBoundingClientRect();return r.height>=44 && r.left>=0 && r.right<=innerWidth && parseFloat(getComputedStyle(a).fontSize)===18;})()"), "booking button fits with readable text");
+        assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('.booking-heading-link')).backgroundColor"), "rgb(37, 79, 159)", "lower contact link has a blue button background");
+        assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect(),section=document.getElementById('get-in-touch').getBoundingClientRect();return Math.abs(r.left+r.width/2-(section.left+section.width/2))<2;})()"), `${value}px booking link is centered in its section`);
         await evaluate("document.getElementById('get-in-touch').scrollIntoView({behavior:'instant'})");
         await waitForReveal("#get-in-touch");
         assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible on scroll");
-        assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-submit')].filter(field=>!field.closest('.hp')).every(field=>{const r=field.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth;})"), `${value}px inline form fits`);
+        assert.ok(await evaluate("(()=>{const r=document.querySelector('.booking-link').getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth && r.left>=0 && r.right<=innerWidth && r.height>=44;})()"), `${value}px booking link fits`);
         assert.equal(await evaluate("document.querySelector('#how-it-works, #offerings, .offer-card')"), null, "process section and service cards are removed");
         assert.equal(await evaluate("document.querySelector('main > section:last-of-type').id"), "get-in-touch", "contact remains the final content section");
         assert.equal(await evaluate("document.getElementById('get-in-touch').nextElementSibling"), null, "Get in touch finishes the page without a lookup promotion");
@@ -314,7 +311,7 @@ try {
         await evaluate("document.querySelectorAll('details.role > summary').forEach(summary=>summary.click())");
         assert.ok(await evaluate("[...document.querySelectorAll('details.role')].every(role=>!role.open)"), "each role collapses again");
         assert.ok(await evaluate("(()=>{const r=document.querySelector('body > nav .logo').getBoundingClientRect();return Math.abs((r.left+r.right)/2-document.documentElement.clientWidth/2)<2})()"), "careers logo is centered like the homepage");
-        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "contact.html");
+        assert.equal(await evaluate("document.querySelector('body > nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min");
         await navigate("/contact.html");
         assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${value}px contact has no overflow`);
         assert.equal(await evaluate("document.querySelector('#contact-form').hidden"), false);
@@ -368,10 +365,8 @@ try {
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: noStatsObserver.identifier });
   await navigate("/#get-in-touch");
   assert.ok(await evaluate("scrollY > 300"), "direct section links still reach their target");
-  await evaluate("document.querySelector('.home-nav .nav-cta').click()");
-  await pause(900);
-  assert.equal(await evaluate("location.pathname"), "/", "homepage Contact keeps visitors on the homepage");
-  assert.equal(await evaluate("document.querySelector('#contact-form').hidden"), false);
+  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').href"), "https://calendly.com/david-gethadley/20min", "Contact uses the same booking destination");
+  assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min");
   await navigate("/");
   await evaluate("document.getElementById('identity-title').scrollIntoView({behavior:'instant'})");
   await pause(250);
@@ -440,7 +435,7 @@ try {
   await pause(300);
   assert.equal(await evaluate("document.querySelector('.hero-video').paused"), false, "visible video resumes");
   await evaluate("document.querySelector('[data-test-spacer]').remove()");
-  assert.equal(await evaluate("document.querySelector('h1').textContent"), "The next generation of deal origination is here");
+  assert.equal(await evaluate("document.querySelector('h1').textContent"), "We help AI platforms grow by acquiring legacy businesses");
   assert.equal(await evaluate("document.querySelector('.hero-positioning')"), null);
   assert.equal(await evaluate("document.querySelector('audio, .audio-section, #voicemail-heading')"), null, "voicemail listening section was removed");
   assert.equal(await evaluate("document.body.textContent.includes('Voicemail sample coming soon.')"), false, "no voicemail placeholder remains");
@@ -482,7 +477,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#apply-success').hidden"), false);
   assert.equal(intercepted, 2, "two mocked submissions, none sent to live service");
 
-  for (const contactRoute of ["/#get-in-touch", "/contact.html"]) {
+  for (const contactRoute of ["/contact.html"]) {
     contactRequests = 0;
     contactReply = { status: 422, body: { error: "Check your email.", fields: { email: "Test email error" } } };
     await navigate(contactRoute);
@@ -540,8 +535,8 @@ try {
   await navigate("/");
   assert.equal(await evaluate("document.querySelector('.hero-video').hasAttribute('src')"), false, "reduced motion does not fetch video");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.home-nav')).transitionDuration"), "0s", "reduced motion disables header transition");
-  assert.ok(await evaluate("document.querySelector('[data-video-toggle]').hidden"), "no pointless pause control for static poster");
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-video-toggle]')).display"), "none");
+  assert.equal(await evaluate("document.querySelector('[data-video-toggle]').hidden"), false, "explicit Play remains available with reduced motion");
+  assert.equal(await evaluate("document.querySelector('[data-video-toggle]').getAttribute('aria-label')"), "Play background video");
   assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is visible with reduced motion");
   assert.equal(await evaluate("document.querySelector('#product-offerings, #who-we-work-with')"), null, "removed sections stay absent with reduced motion");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-count-to]')].map(item=>item.textContent)"), finalStats, "reduced motion shows final stats immediately");
@@ -556,9 +551,9 @@ try {
   assert.equal(await evaluate("document.querySelector('#origination-lead').open"), true, "native job descriptions expand without JavaScript");
   await navigate("/");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-count-to]')].map(item=>item.textContent)"), finalStats, "all stats remain readable without JavaScript");
-  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').getAttribute('href')"), "#get-in-touch", "contact section link works without JavaScript");
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('#contact-form')).display"), "none", "no-JS inline form cannot leak details through a GET submission");
-  assert.ok(await evaluate("document.querySelector('noscript').textContent.includes('requires JavaScript')"), "no-JS inline form limitation is explicit");
+  assert.equal(await evaluate("document.querySelector('.home-nav .nav-cta').getAttribute('href')"), "https://calendly.com/david-gethadley/20min", "Contact booking link works without JavaScript");
+  assert.equal(await evaluate("document.querySelector('#contact-form')"), null, "homepage has no inquiry form");
+  assert.equal(await evaluate("document.querySelector('.booking-link').href"), "https://calendly.com/david-gethadley/20min", "booking link works without JavaScript");
   assert.equal(await evaluate("getComputedStyle(document.getElementById('get-in-touch')).opacity"), "1", "contact CTA is readable without JavaScript");
   assert.equal(await evaluate("document.querySelector('#how-it-works, #offerings, .offer-card')"), null, "removed sections do not return without JavaScript");
   assert.ok(await evaluate("getComputedStyle(document.querySelector('.identity-section')).opacity === '1'"), "identity section readable without JavaScript");

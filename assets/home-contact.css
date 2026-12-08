@@ -22,6 +22,44 @@
 .home-contact-heading { padding-top: 3px; }
 .home-contact-content { min-width: 0; }
 
+.home-contact-layout--links { align-items: center; }
+.home-contact-layout--links .home-contact-content { max-width: 700px; width: 100%; }
+.contact-links { display: grid; gap: 16px; }
+.home-contact--booking .contact-links { display: flex; justify-content: center; }
+
+.booking-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding: 18px 24px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: var(--ivory);
+  font: 500 16px/1.4 var(--sans);
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+.booking-link:hover { background: var(--slate); }
+.booking-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+.home-contact .booking-heading-link {
+  display: inline-flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 18px 26px;
+  border: 0;
+  border-radius: 4px;
+  background: #254f9f;
+  font: 400 18px/1.6 var(--sans);
+  letter-spacing: normal;
+  text-align: center;
+}
+.home-contact .booking-heading-link:hover {
+  background: #3061b9;
+}
+
 .home-contact .contact-title {
   max-width: 440px;
   margin: 0;

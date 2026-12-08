@@ -9,13 +9,13 @@ Use "Hadley" for app wording and browser tab titles (inner pages may use "Page Â
 
 **How to apply:** Keep Hadley in metadata, tab titles, and notification copy. Use Hadley AI logo artwork and matching accessible labels on the logo links.
 
-The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup wording. The user-approved "Try the tech" button may link to https://lookup.gethadley.com.
+The user's offerings start with Deal sourcing software, Buyside advisory, and Market mapping, followed by Expert sourcing and Agentic sales. Do not promote owner cell phone lookup wording. The user subsequently requested removing the "Try the tech" button; do not restore it.
 
 **Why:** The user requested this first-three ordering and subsequently asked to remove all owner cell phone number links and references. They also asked to remove the descriptions and Learn more controls, then suggested a dark blue section with lighter blue cards using investment-site references.
 
 **How to apply:** Preserve this business positioning, but do not restore the removed homepage offerings section. Keep Hadley's blue branding rather than adopting the earlier reference's green/serif styling.
 
-Below the trust logos, show the user's figures: "100+ transactions supported", "$500B+ partner AUM", and "$1B+ enterprise value created".
+Below the trust logos, show the user's figures: "100+ transactions supported", "$500B+ partner valuation", and "$1B+ enterprise value created".
 
 **Why:** The user asked for these three stats to count up as visitors scroll.
 
@@ -89,11 +89,11 @@ Homepage reloads should start at the mountain hero, not restore a position halfw
 
 The user supplied company and university logos for a section originally titled "Who we are," then asked to replace that heading with "We are the best, trusted by the best." They later asked to remove the Y Combinator (YC) logo. They did not specify the individual affiliations represented by the other logos.
 
-The approved selection is now J.P. Morgan, Blackstone, Flybridge, RBC, Citadel, Goldman Sachs, Morgan Stanley, and Galaxy Service Partners only.
+The approved selection is now J.P. Morgan, Blackstone, Citadel, Goldman Sachs, Morgan Stanley, Scale AI, Y Combinator, Google, and Rippling. Galaxy Service Partners, RBC, and Flybridge remain removed.
 
-**Why:** The user explicitly supplied the heading and narrowed the logo selection to these eight, but did not identify the organizations as customers, partners, or former employers.
+**Why:** The user supplied the heading and logo selection, added Scale AI, Y Combinator, Google, and Rippling, then explicitly removed RBC and Flybridge. They did not identify the affiliations.
 
-**How to apply:** Use the user's requested heading exactly and keep only their approved logo selection; do not restore the removed university, technology, or investor-program logos. Ask for confirmation before adding more specific affiliation claims or relabeling these as client logos.
+**How to apply:** Use the user's requested heading exactly and keep their approved selection. Do not restore removed universities, Galaxy, RBC, or Flybridge. Ask before adding more specific affiliation claims or relabeling these as client logos.
 
 The user wants consistently sized logos with genuinely transparent backgrounds, not white rectangles or dark background cards.
 
@@ -137,11 +137,11 @@ Do not show the copyright/footer section on the website.
 
 **How to apply:** Keep navigation in the header and do not restore the copyright footer.
 
-End the homepage with a dark inline contact form after the stats, rather than a separate white "Get in touch" button section.
+End the homepage with a dark section after the stats containing a centered blue "Get in touch" button linking to the Calendly booking page. Also keep a matching button near the bottom of the hero video.
 
-**Why:** The user said the white area around the button looked weird and explicitly chose the dark inline form so visitors can scroll straight into it.
+**Why:** The user subsequently requested that the lower large text look like a button as well, after adding a hero button and moving it close to the bottom of the video.
 
-**How to apply:** Keep the form dark and let homepage Contact navigation scroll to it. Keep the form minimal and use an integrated submit action, not an isolated pale button. Preserve the standalone contact page for existing links.
+**How to apply:** Keep the section dark. Header Contact links and both buttons must open the same supplied 20-minute Calendly page directly. Do not restore tabs, lookup, or the inquiry bar.
 
 The user wants the overall website to feel "more snappy and smooth," with each section feeling distinct. They referenced corgi.insure and said the section headers are "too small / weak."
 
