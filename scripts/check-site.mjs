@@ -38,6 +38,8 @@ try {
   for (const path of ["/.replit", "/careers-intake/server.js", "/attached_assets/image_1791656079724.png", "/assets/../.replit", "/assets/%2e%2e%2f.replit", "/missing.html"]) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
+  for (const path of ["/robots.txt", "/sitemap.xml"]) assert.equal((await fetch(base + path)).status, 200, path);
+  assert.match(await (await fetch(base + "/missing.html")).text(), /Page not found/, "missing pages use the 404 page");
   const range = await fetch(base + "/" + fixture, { headers: { Range: "bytes=44-143" } });
   assert.equal(range.status, 206);
   assert.equal((await range.arrayBuffer()).byteLength, 100);
@@ -54,7 +56,8 @@ try {
   for (const route of ["/", "/careers.html", "/contact.html"]) {
     const html = await (await fetch(base + route)).text();
     assert.doesNotMatch(html, /footer-copy|© 2026 Hadley/, `${route} has no copyright footer`);
-    assert.match(html, /<title>Hadley<\/title>/, `${route} keeps the Hadley tab title`);
+    const expectedTitle = { "/": "Hadley", "/careers.html": "Careers · Hadley", "/contact.html": "Contact · Hadley" }[route];
+    assert.ok(html.includes(`<title>${expectedTitle}</title>`), `${route} has the ${expectedTitle} tab title`);
     const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] ?? "";
     assert.match(nav, /class="logo"/, `${route} keeps the header logo`);
     if (route === "/careers.html") {

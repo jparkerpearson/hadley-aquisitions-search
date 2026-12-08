@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
-import { realpath, stat } from "node:fs/promises";
+import { readFile, realpath, stat } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getMountainVideo } from "./mountain-media.mjs";
@@ -23,7 +23,21 @@ const types = {
   ".m4a": "audio/mp4",
   ".mp4": "video/mp4",
   ".webm": "video/webm",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
+
+// Mirrors GitHub Pages, which serves 404.html for any missing path.
+async function sendNotFound(res) {
+  try {
+    const body = await readFile(resolve(root, "404.html"));
+    res.writeHead(404, { "Content-Type": types[".html"] });
+    res.end(body);
+  } catch {
+    res.writeHead(404);
+    res.end("Not found");
+  }
+}
 
 createServer(async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -49,27 +63,21 @@ createServer(async (req, res) => {
     const filename = pathname === "/" ? "index.html" : pathname.slice(1);
     const extension = extname(filename);
     // Root pages/images and public assets only; never source or configuration.
-    const rootFile = /^[a-zA-Z0-9_-]+\.(html|png)$/.test(filename);
+    const rootFile = /^[a-zA-Z0-9_-]+\.(html|png)$/.test(filename) || filename === "robots.txt" || filename === "sitemap.xml";
     const publicAsset = /^assets\/[a-zA-Z0-9_-]+\.(png|webp|jpg|svg|css|js|mp3|wav|ogg|m4a)$/.test(filename);
     const publicMountain = filename === "media/mountain-hero.mp4" || filename === "media/mountain-hero.webm";
     if (publicMountain) allowWebsiteCors(req, res, "GET, HEAD");
     if ((!rootFile && !publicAsset && !publicMountain) || !types[extension]) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
+      return sendNotFound(res);
     }
     const file = publicMountain ? await getMountainVideo(extension.slice(1)) : await realpath(resolve(root, filename));
     const allowedRoot = publicAsset ? resolve(root, "assets") + sep : root + sep;
     if (!publicMountain && !file.startsWith(allowedRoot)) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
+      return sendNotFound(res);
     }
     const info = await stat(file);
     if (!info.isFile()) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
+      return sendNotFound(res);
     }
     let start = 0;
     let end = info.size - 1;
@@ -109,8 +117,9 @@ createServer(async (req, res) => {
   } catch (error) {
     const status = error.code === "ENOENT" ? 404 : error instanceof URIError ? 400 : 500;
     if (status === 500) console.error(error);
+    if (status === 404) return sendNotFound(res);
     res.writeHead(status);
-    res.end(status === 404 ? "Not found" : status === 400 ? "Invalid URL" : "Server error");
+    res.end(status === 400 ? "Invalid URL" : "Server error");
   }
 }).listen(5000, "0.0.0.0", () => {
   console.log("Website preview listening on port 5000");

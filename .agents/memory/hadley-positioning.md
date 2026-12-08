@@ -3,7 +3,7 @@ name: Hadley positioning
 description: User-defined business positioning and brand direction for the website.
 ---
 
-Use "Hadley" for app wording and browser tab titles, but show the original "Hadley AI" logo.
+Use "Hadley" for app wording and browser tab titles (inner pages may use "Page · Hadley", e.g. "Careers · Hadley", "Contact · Hadley"), but show the original "Hadley AI" logo.
 
 **Why:** The user first switched the name across the app to Hadley, then specifically asked to restore Hadley AI in the logo.
 
