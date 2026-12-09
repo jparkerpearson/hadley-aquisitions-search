@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-12-07",
+    "acquirer": "GrayMatter",
+    "target": "Guardian Manufacturing",
+    "geography": "Pittsburgh, PA · Cocoa, FL",
+    "category": "Controls engineering and integration",
+    "summary": "Adds a Space Coast controls integrator with in-house engineering and commissioning, GrayMatter's fifth deal of 2026.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/graymatter-acquires-guardian-manufacturing-expanding-industrial-automation-and-aerospace-expertise-302959418.html"
+  },
+  {
+    "date": "2026-10-19",
+    "acquirer": "System One",
+    "target": "Global Management Partners (GMP)",
+    "geography": "Pittsburgh, PA · Greer, SC",
+    "category": "Capital project engineering and planning",
+    "summary": "Adds front-end planning, engineering and construction management for data center, energy and process-industrial owners.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/system-one-acquires-gmp-a-critical-infrastructure-capital-project-planning-and-consulting-leader-302912206.html"
+  },
+  {
+    "date": "2026-09-10",
+    "acquirer": "Relevant Solutions",
+    "target": "Conrad Kacsik Instrument Systems",
+    "geography": "Houston, TX · Solon, OH",
+    "category": "Thermal process engineering",
+    "summary": "Adds a thermal processing control engineering and pyrometry firm serving aerospace, automotive and forging customers.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/relevant-solutions-announces-acquisition-of-conrad-kacsik-instrument-systems-302875318.html"
+  },
+  {
+    "date": "2026-07-07",
+    "acquirer": "AM Technical Solutions",
+    "target": "Sequence, Inc.",
+    "geography": "Austin, TX · Morrisville, NC",
+    "category": "Process engineering and CQV",
+    "summary": "Adds a life sciences process design and commissioning, qualification and validation firm with a mock pharma training facility.",
+    "source": "AM Technical Solutions",
+    "url": "https://amts.com/blog/am-acquires-sequence-inc/"
+  },
+  {
+    "date": "2026-05-29",
+    "acquirer": "ONDEX Automation",
+    "target": "The Fitch Company",
+    "geography": "Rumford, ME",
+    "category": "Electrical and process automation engineering",
+    "summary": "Adds a Maine electrical engineering and process automation firm founded in 1986, ONDEX's sixth deal since April 2024.",
+    "source": "Food Engineering",
+    "url": "https://www.foodengineeringmag.com/articles/103711-ondex-automation-acquires-the-fitch-company"
+  },
+  {
+    "date": "2026-02-10",
+    "acquirer": "Stratus",
+    "target": "Kestrel Engineering Group",
+    "geography": "Pittsburgh, PA · Vancouver, WA",
+    "category": "Industrial process facilities engineering",
+    "summary": "Adds a six-office industrial process engineering firm serving energy, metals and chemicals across the Northwest and Upper Midwest.",
+    "source": "PSMJ",
+    "url": "https://go.psmj.com/blog/stratus-acquires-kestrel-expanding-industrial-engineering-reach"
+  }
+]

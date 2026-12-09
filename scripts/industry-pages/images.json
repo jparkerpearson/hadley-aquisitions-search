@@ -1,0 +1,86 @@
+{
+  "pest-control": {
+    "width": 2400,
+    "height": 1600
+  },
+  "managed-it-services": {
+    "width": 2400,
+    "height": 1347
+  },
+  "commercial-roofing": {
+    "width": 2400,
+    "height": 1600
+  },
+  "engineering-firms": {
+    "width": 2400,
+    "height": 1600
+  },
+  "industrial-distribution": {
+    "width": 2400,
+    "height": 1600
+  },
+  "pet-care": {
+    "width": 2400,
+    "height": 1600
+  },
+  "swim-schools": {
+    "width": 2400,
+    "height": 1600
+  },
+  "car-washes": {
+    "width": 2400,
+    "height": 1403
+  },
+  "millwright-rigging": {
+    "width": 2400,
+    "height": 1600
+  },
+  "precision-manufacturing": {
+    "width": 2400,
+    "height": 1600
+  },
+  "pool-service": {
+    "width": 2400,
+    "height": 1678
+  },
+  "concrete-cutting": {
+    "width": 2400,
+    "height": 1600
+  },
+  "vegetation-management": {
+    "width": 2400,
+    "height": 1800
+  },
+  "fertilizer-distribution": {
+    "width": 2400,
+    "height": 1350
+  },
+  "industrial-refrigeration": {
+    "width": 2400,
+    "height": 1399
+  },
+  "fire-protection": {
+    "width": 2400,
+    "height": 1600
+  },
+  "propane-distribution": {
+    "width": 2400,
+    "height": 1590
+  },
+  "electrical-contracting": {
+    "width": 2400,
+    "height": 1600
+  },
+  "parking-lot-sweeping": {
+    "width": 2400,
+    "height": 1732
+  },
+  "fencing": {
+    "width": 2400,
+    "height": 1603
+  },
+  "bulk-packaging": {
+    "width": 2400,
+    "height": 1800
+  }
+}

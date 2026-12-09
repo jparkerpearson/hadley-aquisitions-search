@@ -1,0 +1,43 @@
+[
+  {
+    "date": "2026-08-25",
+    "acquirer": "Borgman Capital",
+    "target": "Professional Concrete Cutting & Drilling",
+    "verb": "partnered with",
+    "geography": "Columbus, IN",
+    "category": "Cutting, drilling & GPR",
+    "summary": "Backs an Indiana concrete cutting, drilling, sawing and GPR scanning contractor; founder-CEO Craig Sims stays on.",
+    "source": "Borgman Capital",
+    "url": "https://www.borgmancapital.com/news/professional-concrete-cutting-drilling-partners-with-borgman-capital"
+  },
+  {
+    "date": "2026-01-22",
+    "acquirer": "Precizion Partners",
+    "target": "Morgan Construction",
+    "geography": "Reno, NV",
+    "category": "Concrete sawing & coring",
+    "summary": "Adds a Northern Nevada concrete sawing, core drilling and flatwork contractor that keeps its name and team.",
+    "source": "Construction Owners",
+    "url": "https://www.constructionowners.com/news/precizion-acquires-renos-morgan-construction"
+  },
+  {
+    "date": "2025-12-04",
+    "acquirer": "Private investor",
+    "target": "American Coring & Supply",
+    "geography": "Toms River, NJ",
+    "category": "Core drilling & cutting",
+    "summary": "Acquires a core drilling, cutting, patching and excavation contractor serving commercial construction since 1991.",
+    "source": "Business Wire (via FinancialContent)",
+    "url": "https://www.financialcontent.com/article/bizwire-2025-12-4-generational-group-advises-american-coring-and-supply-inc-in-its-sale-to-a-private-investor"
+  },
+  {
+    "date": "2025-08-07",
+    "acquirer": "GPRS",
+    "target": "Accu-Scan GPR Corporation",
+    "geography": "Middle Village, NY",
+    "category": "GPR concrete scanning",
+    "summary": "Adds a New York concrete scanning and utility locating provider as GPRS' 12th acquisition.",
+    "source": "EIN Presswire",
+    "url": "https://www.einpresswire.com/article/837383125/gprs-acquires-accu-scan"
+  }
+]

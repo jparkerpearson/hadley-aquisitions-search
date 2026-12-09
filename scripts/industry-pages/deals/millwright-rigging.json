@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-08-18",
+    "acquirer": "JK Technology Services",
+    "target": "360 Rigging",
+    "geography": "Manassas, VA",
+    "category": "Crane & rigging",
+    "summary": "Adds 360 Rigging's certified riggers to JKTS' crane and rigging team, expanding regional and national capabilities.",
+    "source": "Crane Hot Line",
+    "url": "https://www.cranehotline.com/articles/jk-technology-services-acquires-360-rigging"
+  },
+  {
+    "date": "2026-02-11",
+    "acquirer": "Halo Partners",
+    "target": "W.O. Grubb Crane Rental",
+    "geography": "Chesterfield County, VA",
+    "category": "Crane rental & rigging",
+    "summary": "Adds a 1962-founded crane rental and rigging firm with 13 branches and about 450 employees serving mid-Atlantic industrial and data center clients.",
+    "source": "Virginia Business",
+    "url": "https://virginiabusiness.com/san-diego-firm-acquires-chesterfield-based-w-o-grubb"
+  },
+  {
+    "date": "2026-02-02",
+    "acquirer": "Omega Morgan",
+    "target": "Omega Riggers",
+    "geography": "Seattle, WA",
+    "category": "Machinery moving",
+    "summary": "Adds a Seattle-based machinery moving and rigging company, strengthening service in the Seattle and Puget Sound market.",
+    "source": "KHL",
+    "url": "https://www.khl.com/news/omega-morgan-acquires-omega-riggers/8112944.article"
+  },
+  {
+    "date": "2026-01-08",
+    "acquirer": "MEI Industrial Solutions",
+    "target": "CCI Industrial Services",
+    "geography": "Somerset, KY · Glasgow, KY",
+    "category": "Rigging & millwrighting",
+    "summary": "Adds rigging, machinery moving, millwrighting, fabrication and electrical services, establishing MEI's presence in Kentucky.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/mei-industrial-solutions-acquires-cci-industrial-services-expanding-southeast-capabilities-and-establishing-a-presence-in-kentucky-302656685.html"
+  },
+  {
+    "date": "2025-07-08",
+    "acquirer": "MEI Industrial Solutions",
+    "target": "Industrial Transfer & Storage",
+    "geography": "Southbridge, MA · Rhode Island",
+    "category": "Plant relocation & millwright",
+    "summary": "Adds a 1905-founded industrial moving, millwright and plant relocation firm with facilities across Massachusetts and Rhode Island.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/mei-industrial-solutions-acquires-industrial-transfer--storage-expanding-regional-strength-and-national-reach-302499358.html"
+  },
+  {
+    "date": "2025-04-02",
+    "acquirer": "MEI Rigging & Crating",
+    "target": "Northeast Riggers",
+    "geography": "Farmington, CT · Jupiter, FL · Columbus, GA",
+    "category": "Industrial rigging",
+    "summary": "Adds a 1975-founded equipment relocation, hauling and warehousing firm with locations in Connecticut, Florida and Georgia.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/mei-acquires-northeast-riggers-302417581.html"
+  }
+]

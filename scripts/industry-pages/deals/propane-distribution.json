@@ -1,0 +1,64 @@
+[
+  {
+    "date": "2026-11-16",
+    "acquirer": "Evergreen Propane",
+    "target": "Garrett Gas",
+    "geography": "Macon, GA · Hawkinsville, GA",
+    "category": "Retail propane",
+    "summary": "Expands a family-owned middle Georgia propane retailer's footprint with a neighboring Hawkinsville propane company.",
+    "source": "LP Gas Magazine",
+    "url": "https://www.lpgasmagazine.com/evergreen-propane-expands-with-garrett-gas-acquisition/"
+  },
+  {
+    "date": "2026-11-02",
+    "acquirer": "Palmdale Propane (Palmdale Oil)",
+    "target": "Affordable Gas",
+    "geography": "Belle Glade, FL",
+    "category": "Retail propane",
+    "summary": "Adds a locally owned propane delivery and cylinder exchange provider serving residential, commercial and ag customers in Florida's Glades area.",
+    "source": "LP Gas Magazine",
+    "url": "https://www.lpgasmagazine.com/palmdale-propane-acquires-affordable-gas/"
+  },
+  {
+    "date": "2026-10-28",
+    "acquirer": "Platinum Equity",
+    "target": "EDP (Energy Distribution Partners)",
+    "verb": "agreed to acquire",
+    "geography": "Chicago, IL · 24 states",
+    "category": "Propane distribution platform",
+    "summary": "Agrees to buy a propane distributor serving 200,000+ customers through 60+ locations across 24 states.",
+    "source": "Platinum Equity",
+    "url": "https://www.platinumequity.com/news/platinum-equity-to-acquire-edp/"
+  },
+  {
+    "date": "2026-10-22",
+    "acquirer": "ThompsonGas",
+    "target": "Dixie LP Gas and Gas Heat",
+    "geography": "Frederick, MD · Augusta, GA · Trenton, SC",
+    "category": "Retail propane",
+    "summary": "Adds two family-owned Southeast propane retailers held for six decades, strengthening its Georgia and South Carolina presence.",
+    "source": "LP Gas Magazine",
+    "url": "https://www.lpgasmagazine.com/thompsongas-acquires-dixie-lp-gas-and-gas-heat/"
+  },
+  {
+    "date": "2026-08-28",
+    "acquirer": "Colonial Group",
+    "target": "Foster Fuels",
+    "geography": "Savannah, GA · Brookneal, VA",
+    "category": "Retail propane",
+    "summary": "Agrees to add Foster Fuels, No. 28 on LP Gas' Top Propane Retailers list; both are fourth-generation family firms founded in 1921.",
+    "source": "LP Gas Magazine",
+    "url": "https://www.lpgasmagazine.com/?p=90889",
+    "verb": "agreed to acquire"
+  },
+  {
+    "date": "2026-02-12",
+    "acquirer": "Lakes Gas",
+    "target": "Superior Gas Service",
+    "geography": "Wyoming, MN · Marshfield, WI",
+    "category": "Retail propane",
+    "summary": "Adds a Marshfield, WI propane retailer as the Upper Midwest family-owned distributor's 60th staffed location.",
+    "source": "LP Gas Magazine",
+    "url": "https://www.lpgasmagazine.com/?p=87961"
+  }
+]

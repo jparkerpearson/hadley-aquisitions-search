@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-11-18",
+    "acquirer": "Omega Systems",
+    "target": "Framework IT",
+    "geography": "Reading, PA · Chicago, IL",
+    "category": "Managed IT and AI services",
+    "summary": "Gives Omega its first physical Midwest presence and adds a Chicago MSP serving financial and professional services firms.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/omega-systems-establishes-midwest-presence-and-expands-managed-ai-capabilities-with-acquisition-of-framework-it-302942936.html"
+  },
+  {
+    "date": "2026-10-13",
+    "acquirer": "Acture Solutions",
+    "target": "Digital BackOffice",
+    "geography": "New York · Connecticut",
+    "category": "Managed IT and network services",
+    "summary": "Adds a Connecticut MSP serving K-12 districts and municipalities, with leased fiber and WAN capabilities.",
+    "source": "Channel Dive",
+    "url": "https://www.channeldive.com/news/acture-solutions-education-services-latest-msp-acquisition-digital-backoffice/832904/"
+  },
+  {
+    "date": "2026-09-22",
+    "acquirer": "IT Solutions Technology Partners",
+    "target": "STACK Cybersecurity",
+    "geography": "Philadelphia, PA · Detroit, MI",
+    "category": "Managed security (MSSP)",
+    "summary": "Expands IT Solutions into Michigan with a CMMC-registered MSSP serving defense, manufacturing and healthcare clients.",
+    "source": "PRWeb",
+    "url": "https://www.prweb.com/releases/it-solutions-completes-acquisition-of-stack-cybersecurity-expanding-ai-and-cybersecurity-capabilities-302885810.html"
+  },
+  {
+    "date": "2026-08-19",
+    "acquirer": "Nexus IT",
+    "target": "Loyal IT",
+    "geography": "Salt Lake City, UT · Austin, TX",
+    "category": "Managed IT services",
+    "summary": "Expands Nexus IT into Texas with a 20-year-old Austin MSP serving legal, accounting and healthcare clients; its 12th deal.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/nexus-it-completes-acquisition-of-loyal-it-expanding-national-platform-into-the-texas-market-302855221.html"
+  },
+  {
+    "date": "2026-07-28",
+    "acquirer": "Katalyst (e4n)",
+    "target": "Layer27",
+    "geography": "Durham, NC",
+    "category": "Managed IT and cybersecurity",
+    "summary": "Adds a Research Triangle MSP with a 24/7 SOC and healthcare focus, Katalyst's first tuck-in under e4n.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/katalyst-strengthens-its-platform-with-the-acquisition-of-layer27-302835985.html"
+  },
+  {
+    "date": "2026-07-07",
+    "acquirer": "The 20 MSP",
+    "target": "Sundance Networks",
+    "geography": "Plano, TX · New Mexico",
+    "category": "Managed IT and cybersecurity",
+    "summary": "Marks The 20's 49th MSP acquisition, adding a provider serving New Mexico, Philadelphia and New York clients.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/the-20-marks-49th-msp-acquisition-with-addition-of-sundance-networks-302818622.html"
+  }
+]

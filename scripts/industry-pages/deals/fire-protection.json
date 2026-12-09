@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-11-25",
+    "acquirer": "Sciens Building Solutions",
+    "target": "FireTron, Inc.",
+    "geography": "San Francisco, CA · Stafford, TX",
+    "category": "Fire alarm & sprinkler",
+    "summary": "Expands in Texas with a six-location fire and life safety firm that designs, installs, inspects and monitors alarm, sprinkler and suppression systems.",
+    "source": "GlobeNewswire (via FinancialContent)",
+    "url": "https://www.financialcontent.com/article/gnwcq-2026-11-25-sciens-building-solutions-expands-texas-presence-with-firetron-acquisition"
+  },
+  {
+    "date": "2026-08-26",
+    "acquirer": "RapidFire Safety & Security",
+    "target": "Black Fire & Security Services",
+    "geography": "St. Louis, MO · El Paso, TX",
+    "category": "Fire alarm & extinguisher service",
+    "summary": "Adds an El Paso provider of fire alarm, extinguisher inspection, kitchen hood cleaning and electronic security services.",
+    "source": "Security Sales & Integration",
+    "url": "https://www.securitysales.com/news/rapidfire-safety-security-acquires-black-fire-security-services/620406/"
+  },
+  {
+    "date": "2026-08-07",
+    "acquirer": "RapidFire Safety & Security",
+    "target": "Comsec Associates",
+    "geography": "St. Louis, MO · Flintridge, CA",
+    "category": "Emergency responder radio coverage",
+    "summary": "Adds a Los Angeles-area firm that designs, tests and inspects in-building first-responder radio coverage systems.",
+    "source": "Security Sales & Integration",
+    "url": "https://www.securitysales.com/news/rapidfire-acquires-comsec-associates/620123/"
+  },
+  {
+    "date": "2026-07-17",
+    "acquirer": "Pye-Barker Fire & Safety",
+    "target": "Hartford Sprinkler Co., Inc.",
+    "geography": "Atlanta, GA · Bloomfield, CT",
+    "category": "Fire sprinkler ITM",
+    "summary": "Adds a Connecticut sprinkler installation, inspection, testing and maintenance contractor that also services alarms, suppression and fire pumps.",
+    "source": "Security Sales & Integration",
+    "url": "https://www.securitysales.com/news/pye-barker-fire-safety-acquires-hartford-sprinkler-co-inc/619856/"
+  },
+  {
+    "date": "2026-02-20",
+    "acquirer": "Pye-Barker Fire & Safety",
+    "target": "Universal Fire Systems",
+    "geography": "Atlanta, GA · Tampa Bay, FL",
+    "category": "Fire sprinkler",
+    "summary": "Adds a Tampa Bay fire sprinkler specialist providing system design, installation, inspection and maintenance for commercial clients.",
+    "source": "Security Sales & Integration",
+    "url": "https://www.securitysales.com/news/pye-barker-acquires-universal-fire-systems/617074/"
+  },
+  {
+    "date": "2025-11-17",
+    "acquirer": "Pye-Barker Fire & Safety",
+    "target": "FSD Protection",
+    "geography": "Atlanta, GA · Houston, TX",
+    "category": "Fire inspection & service",
+    "summary": "Adds a Houston fire alarm, sprinkler, suppression and extinguisher inspection and maintenance provider serving four Texas metros.",
+    "source": "Security Sales & Integration",
+    "url": "https://www.securitysales.com/news/pye-barker-acquires-fsd-protection/615281/"
+  }
+]

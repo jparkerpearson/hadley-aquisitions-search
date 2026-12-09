@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-09-10",
+    "acquirer": "Cabana",
+    "target": "H&H Pool Services",
+    "geography": "Dublin, CA",
+    "category": "Residential pool service",
+    "summary": "Adds a ~55-year-old service and maintenance company that becomes the hub for Cabana's San Francisco-area operations.",
+    "source": "Pool & Spa News",
+    "url": "https://www.poolspanews.com/?p=35880"
+  },
+  {
+    "date": "2026-06-18",
+    "acquirer": "Cabana",
+    "target": "Aqua Pool Company",
+    "geography": "Concord, CA",
+    "category": "Residential pool service",
+    "summary": "Adds a 1992-founded East Bay pool company serving about 1,300 customers, expanding Cabana into the San Francisco Bay Area.",
+    "source": "AI Journal (press release)",
+    "url": "https://aijourn.com/cabana-expands-into-the-san-francisco-bay-area-with-acquisition-of-aqua-pool-company/"
+  },
+  {
+    "date": "2026-05-21",
+    "acquirer": "SPS PoolCare",
+    "target": "Amenity Pool Services (most operations)",
+    "geography": "Phoenix · Tucson · Dallas · Orlando · Jacksonville · Port Charlotte",
+    "category": "Pool service roll-up",
+    "summary": "Adds most of Amenity's pool service operations across six Sun Belt markets, following the Pool Troopers deal.",
+    "source": "Pool Magazine",
+    "url": "https://www.poolmagazine.com/news/press-releases/sps-poolcare-acquires-amenity-pool-services-operations-in-six-sun-belt-markets/amp/"
+  },
+  {
+    "date": "2026-01-24",
+    "acquirer": "SPS PoolCare",
+    "target": "Pool Troopers",
+    "geography": "Multi-state (Sun Belt)",
+    "category": "Pool maintenance & repair",
+    "summary": "Adds a Shoreline Equity-backed pool maintenance, repair and renovation provider in SPS PoolCare's 191st and largest acquisition.",
+    "source": "Pulse 2.0",
+    "url": "https://pulse2.com/sps-poolcare-acquires-pool-troopers-in-landmark-deal-for-u-s-pool-services-leader"
+  },
+  {
+    "date": "2025-12-11",
+    "acquirer": "Easton Select Group",
+    "target": "Harrison Pool & Spa",
+    "geography": "MetroWest Boston, MA",
+    "category": "Residential pool care",
+    "summary": "Adds a full-service residential pool care provider, strengthening Easton Select's presence in Greater Boston.",
+    "source": "Pool Magazine",
+    "url": "https://www.poolmagazine.com/news/press-releases/easton-select-group-adds-harrison-pool-spa-expanding-service-across-metrowest-boston/"
+  },
+  {
+    "date": "2025-04-22",
+    "acquirer": "Cody Pools",
+    "target": "A-Quality Pool Service",
+    "geography": "Tampa Bay / Zephyrhills, FL",
+    "category": "Pool maintenance & repair",
+    "summary": "Adds a 20+ year Florida provider of weekly maintenance, equipment repair, leak detection and green-pool cleanups.",
+    "source": "PR.com",
+    "url": "https://www.pr.com/press-release/936497"
+  }
+]

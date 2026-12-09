@@ -1,0 +1,53 @@
+[
+  {
+    "date": "2026-09-15",
+    "acquirer": "Brenton Point Capital Partners",
+    "target": "Lakeshore Ag Distributors",
+    "geography": "Allegan, MI",
+    "category": "Liquid fertilizer distribution",
+    "summary": "Acquires a specialty crop nutrition company that formulates, blends and distributes liquid fertilizer to growers and ag dealers.",
+    "source": "CropLife",
+    "url": "https://www.croplife.com/management/michigan-based-lakeshore-ag-distributors-acquired-by-brenton-point-capital-partners/"
+  },
+  {
+    "date": "2026-02-13",
+    "acquirer": "United Cooperative",
+    "target": "ALCIVIA south region agronomy operations",
+    "geography": "Evansville · Genoa City · Markesan · Union Grove, WI",
+    "category": "Ag retail agronomy",
+    "summary": "Assumes ALCIVIA's south-region agronomy operations at four locations, effective Feb. 23, 2026, as ALCIVIA exits agronomy.",
+    "source": "Seed Today",
+    "url": "https://www.seedtoday.com/article/1127731/alcivia-announces-sale-of-agronomy-business-unit-to-focus-on-animal-nutrition-energy-and-grain"
+  },
+  {
+    "date": "2026-02-13",
+    "acquirer": "Ag Partners",
+    "target": "ALCIVIA north region agronomy operations",
+    "geography": "Durand · New Richmond · Osseo, WI",
+    "category": "Ag retail agronomy",
+    "summary": "Assumes ALCIVIA's north-region agronomy operations at three locations, effective Dec. 16, 2025.",
+    "source": "Seed Today",
+    "url": "https://www.seedtoday.com/article/1127731/alcivia-announces-sale-of-agronomy-business-unit-to-focus-on-animal-nutrition-energy-and-grain"
+  },
+  {
+    "date": "2026-02-04",
+    "acquirer": "Sunrise Cooperative",
+    "target": "Crestline Crop Nutrients (CHS's 50% stake)",
+    "verb": "took full ownership of",
+    "geography": "Fremont, OH · Crestline, OH",
+    "category": "Fertilizer blending & storage",
+    "summary": "Buys CHS's half of a fertilizer blending and storage JV serving about 2,800 Ohio co-op members, alongside a new CHS supply pact.",
+    "source": "CHS Inc.",
+    "url": "https://www.chsinc.com/news-and-stories/2026/02/04/chs-strengthens-crop-nutrients-supply-chain-through-agreement-sunrise-cooperative"
+  },
+  {
+    "date": "2025-01-03",
+    "acquirer": "CHS Inc.",
+    "target": "West Central Ag Services",
+    "geography": "Inver Grove Heights, MN · Ulen, MN",
+    "category": "Ag retail cooperative",
+    "summary": "Closes purchase of a 14-location agronomy and grain cooperative in west-central Minnesota, forming the CHS West Central ag retail unit.",
+    "source": "DTN Progressive Farmer",
+    "url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2025/01/03/chs-inc-closes-225-million-west-ag"
+  }
+]

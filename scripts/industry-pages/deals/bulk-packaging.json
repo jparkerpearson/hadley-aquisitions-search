@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-11-05",
+    "acquirer": "The Riverside Company",
+    "target": "Hoover Circular Solutions",
+    "geography": "Houston, TX",
+    "category": "IBC & ISO tank rental",
+    "summary": "Adds a 1911-founded reusable packaging rental firm supplying IBCs and ISO tanks to refining, chemical and energy customers; bought from First Reserve.",
+    "source": "Dealroom",
+    "url": "https://dealroom.co/news/170014-riverside-buys-reusable-packaging-rental-firm-hoover-cs-from-first-reser/"
+  },
+  {
+    "date": "2026-03-16",
+    "acquirer": "Gravis",
+    "target": "Procon Pacific",
+    "geography": "Rolling Meadows, IL · Lombard, IL",
+    "category": "FIBC distribution",
+    "summary": "Adds a Lombard distributor of FIBCs and woven bags serving chemicals, food and minerals customers, with sourcing teams in China and India.",
+    "source": "Packaging Dive (press release)",
+    "url": "https://packagingdive.com/press-release/20260316-ma-news-gravis-acquires-fibc-distributor-procon-pacific-1"
+  },
+  {
+    "date": "2025-04-01",
+    "acquirer": "Novvia Group",
+    "target": "MegaChem",
+    "geography": "High Point, NC · North Carolina",
+    "category": "Pails & drums",
+    "summary": "Expands Novvia's Southeast footprint and industrial segment with a North Carolina supplier of pails, drums and rigid packaging.",
+    "source": "Packaging Gateway",
+    "url": "https://www.packaging-gateway.com/news/novvia-group-acquires-megachem"
+  }
+]

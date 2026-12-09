@@ -39,3 +39,11 @@
 .policy strong { color: var(--ivory); }
 .policy a { color: var(--sky); text-underline-offset: .2em; }
 .policy a:hover { color: var(--ivory); }
+
+.industry-list { list-style: none; margin: 32px 0 0; padding: 0; }
+.industry-list li { padding: 24px 0; border-top: 1px solid rgba(215, 228, 247, .15); }
+.industry-list li:last-child { border-bottom: 1px solid rgba(215, 228, 247, .15); }
+.industry-list h2 { margin: 0 0 4px; }
+.industry-list h2 a { color: var(--ivory); text-decoration: none; }
+.industry-list h2 a:hover { color: var(--sky); text-decoration: underline; }
+.industry-list p { margin: 0; }

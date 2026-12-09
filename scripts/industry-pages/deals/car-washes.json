@@ -1,0 +1,63 @@
+[
+  {
+    "date": "2026-12-01",
+    "acquirer": "Spotless Brands",
+    "target": "four Philadelphia-area express car washes",
+    "geography": "Philadelphia, Broomall & Feasterville, PA",
+    "category": "Express car wash",
+    "summary": "Adds four high-volume express washes to be run as Flagship Carwash, bringing it to 17 Philadelphia-area sites.",
+    "source": "PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/spotless-brands-builds-momentum-in-philadelphia-with-four-site-car-wash-acquisition-302954195.html"
+  },
+  {
+    "date": "2026-09-03",
+    "acquirer": "Summit Wash Holdings",
+    "target": "Speedy Shine Car Wash (5 sites)",
+    "geography": "South Plainfield, Plainfield, Piscataway, Green Brook & New Brunswick, NJ",
+    "category": "Express car wash",
+    "summary": "Expands its Speeders Car Wash footprint with five New Jersey sites, reaching more than 30 locations statewide.",
+    "source": "International Carwash Association",
+    "url": "https://www.carwash.org/car-wash-news/summit-wash-holdings-expands-new-jersey-speeders-car-wash-footprint-with-acquisition-of-five-speedy-shine-car-wash-locations"
+  },
+  {
+    "date": "2026-03-26",
+    "acquirer": "El Car Wash",
+    "target": "Splash Express Car Wash (3 sites)",
+    "verb": "partnered with and acquired",
+    "geography": "Port Orange & Ormond Beach, FL",
+    "category": "Express car wash",
+    "summary": "Adds three Splash Express locations in Port Orange and Ormond Beach and forms a joint venture with the founders.",
+    "source": "International Carwash Association",
+    "url": "https://www.carwash.org/car-wash-news/el-car-wash-partners-with-splash-express-car-wash-to-expand-in-florida"
+  },
+  {
+    "date": "2026-03-20",
+    "acquirer": "Splash Car Wash",
+    "target": "Five Star Car Wash & Detail Center",
+    "geography": "East Northport, NY",
+    "category": "Car wash & detail",
+    "summary": "Adds a Long Island wash, bringing Splash to 47 New York locations and six on Long Island.",
+    "source": "International Carwash Association",
+    "url": "https://www.carwash.org/car-wash-news/splash-car-wash-acquires-five-star-car-wash"
+  },
+  {
+    "date": "2026-02-05",
+    "acquirer": "Quick Quack Car Wash",
+    "target": "Lightning Express Car Wash",
+    "geography": "Lawndale, CA",
+    "category": "Express car wash",
+    "summary": "Adds a Southern California express site to be renovated and reopened as a Quick Quack with unlimited memberships.",
+    "source": "International Carwash Association",
+    "url": "https://www.carwash.org/car-wash-news/quick-quack-car-wash-acquires-lightning-express-car-wash"
+  },
+  {
+    "date": "2025-09-19",
+    "acquirer": "Express Wash Concepts",
+    "target": "Royalton Car Wash",
+    "geography": "North Royalton, OH",
+    "category": "Express car wash",
+    "summary": "Adds a Cleveland-area site to be rebranded as Clean Express Auto Wash, part of a 124-location, six-state network.",
+    "source": "International Carwash Association",
+    "url": "https://www.carwash.org/car-wash-news/express-wash-concepts-acquires-royalton-car-wash-in-ohio-expansion"
+  }
+]

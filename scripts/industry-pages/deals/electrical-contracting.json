@@ -1,0 +1,63 @@
+[
+  {
+    "date": "2026-11-18",
+    "acquirer": "Regency Electric",
+    "target": "Tekline Electrical Services",
+    "geography": "Englewood, CO · Chandler, AZ",
+    "category": "Commercial & industrial electrical",
+    "summary": "Expands MFG Partners-backed Regency into Arizona with a Chandler contractor serving manufacturing, healthcare, education and municipal clients.",
+    "source": "Pulse 2.0",
+    "url": "https://pulse2.com/regency-electric-acquires-tekline-to-expand-into-arizona/"
+  },
+  {
+    "date": "2026-10-29",
+    "acquirer": "CET Energy Solutions",
+    "target": "Direct Electric Services, JDL Electric and two others",
+    "geography": "Mount Airy, MD · Halethorpe, MD · Sterling, MA · Cherry Hill, NJ",
+    "category": "Commercial electrical",
+    "summary": "Adds four businesses, including Maryland commercial electrical contractors Direct Electric Services and JDL Electric, to the Broad Sky-backed platform.",
+    "source": "Construction Owners",
+    "url": "https://www.constructionowners.com/news/cet-energy-solutions-expands-electrical-and-energy-services-with-four-acquisitions"
+  },
+  {
+    "date": "2026-09-17",
+    "acquirer": "Loenbro",
+    "target": "Prism Electric",
+    "geography": "Westminster, CO · Garland, TX",
+    "category": "Commercial electrical",
+    "summary": "Adds a 2,500-employee Texas contractor that designs, installs and maintains electrical systems for commercial and institutional facilities.",
+    "source": "PE Professional",
+    "url": "https://peprofessional.com/2026/09/kohlberg-backed-loenbro-acquires-prism-electric/"
+  },
+  {
+    "date": "2026-07-21",
+    "acquirer": "MasTec",
+    "target": "The Superior Group (Electrical Specialists, Inc.)",
+    "verb": "agreed to acquire",
+    "geography": "Coral Gables, FL · Columbus, OH",
+    "category": "Critical infrastructure electrical",
+    "summary": "Adds a full-service electrical contractor with roots to 1925, about 3,000 employees and a strong data center presence.",
+    "source": "tED Magazine",
+    "url": "https://tedmag.com/?p=209159"
+  },
+  {
+    "date": "2026-05-19",
+    "acquirer": "Sundt Construction",
+    "target": "Industrial Power Solutions",
+    "geography": "Tempe, AZ · Phoenix, AZ",
+    "category": "Industrial electrical",
+    "summary": "Adds a Phoenix industrial electrical contractor focused on water and wastewater treatment facilities, with design and controls services.",
+    "source": "AZ Big Media",
+    "url": "https://azbigmedia.com/real-estate/sundt-construction-acquires-industrial-power-solutions/"
+  },
+  {
+    "date": "2025-05-22",
+    "acquirer": "Pinnacle MEP",
+    "target": "Hammans Electric",
+    "geography": "Indianapolis, IN",
+    "category": "Commercial & industrial electrical",
+    "summary": "Adds a licensed contractor with 30+ years of commercial and industrial electrical service in the Indianapolis area to the Blue Point-backed platform.",
+    "source": "Contractor Magazine",
+    "url": "https://www.contractormag.com/plumbing/commercial-plumbing/article/55292148/blue-point-backed-pinnacle-mep-amps-up-portfolio-with-hammans-electric-add-on"
+  }
+]

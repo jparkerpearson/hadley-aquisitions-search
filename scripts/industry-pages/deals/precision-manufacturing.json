@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-09-15",
+    "acquirer": "High Tech Solutions (BTX Precision)",
+    "target": "JCM Engineering",
+    "geography": "Ontario, CA",
+    "category": "Large-format CNC machining",
+    "summary": "Adds a ~140,000 sq ft shop with 40+ CNC machines making wing skins, spars and beams for aerospace and defense OEMs.",
+    "source": "Newswire",
+    "url": "https://www.newswire.com/news/high-tech-solutions-acquires-jcm-engineering"
+  },
+  {
+    "date": "2026-08-25",
+    "acquirer": "Talon Precision",
+    "target": "Baron Machine",
+    "geography": "Laconia, NH",
+    "category": "CNC machining",
+    "summary": "Adds a 1957-founded family-owned precision machining, fabrication and assembly shop serving mainly aerospace and defense customers.",
+    "source": "Manufacturing Dive (press release)",
+    "url": "https://www.manufacturingdive.com/press-release/20260825-talon-precision-acquires-baron-machine-a-third-generation-new-hampshire-ae-1/"
+  },
+  {
+    "date": "2026-06-11",
+    "acquirer": "Certerra",
+    "target": "Code NDT",
+    "geography": "US Southwest",
+    "category": "NDT services",
+    "summary": "Adds a 20+ year NDT provider offering ultrasonic, radiographic, PAUT and TOFD testing to Certerra's Southwest Division.",
+    "source": "OneStopNDT",
+    "url": "https://www.onestopndt.com/ndt-news/certerra-expands-southwest-ndt-capabilities-code-ndt"
+  },
+  {
+    "date": "2026-05-05",
+    "acquirer": "Compass Precision",
+    "target": "Accu-Tool",
+    "geography": "Apex, NC",
+    "category": "CNC machining",
+    "summary": "Adds a CNC machining provider of complex prototype and production parts for aerospace, medical and semiconductor customers.",
+    "source": "Airframer",
+    "url": "https://www.airframer.com/news/release/compass-precision-acquires-accu-tool-llc"
+  },
+  {
+    "date": "2026-02-12",
+    "acquirer": "Pro-Dex",
+    "target": "Advanced Precision Machining",
+    "geography": "Costa Mesa, CA",
+    "category": "Precision machining",
+    "summary": "Adds an ITAR-registered machining supplier of Pro-Dex sub-assemblies and aerospace and defense parts.",
+    "source": "FinancialContent (ACCESS Newswire)",
+    "url": "https://www.financialcontent.com/article/accwirecq-2026-2-12-pro-dex-inc-announces-acquisition-of-advanced-precision-machining"
+  }
+]
