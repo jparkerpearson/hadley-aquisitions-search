@@ -242,7 +242,9 @@
             const body = await res.json().catch(() => ({}));
             if (!res.ok) {
                 if (body.fields) setErrors(body.fields);
-                status.textContent = body.error || 'Something went wrong. Please try again.';
+                status.textContent = (body.fields && !Object.keys(body.fields).some(k => form.querySelector(`[data-error="${k}"]`)))
+                    ? Object.values(body.fields).join(' ')
+                    : body.error || 'Something went wrong. Please try again.';
                 return;
             }
             form.reset();

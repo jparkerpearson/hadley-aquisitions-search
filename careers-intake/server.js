@@ -12,7 +12,9 @@ const CONTACT_COLLECTION = process.env.FIRESTORE_CONTACT_COLLECTION || "contact_
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://gethadley.com,https://www.gethadley.com")
   .split(",").map((o) => o.trim()).filter(Boolean);
 
-const ROLES = ["Founding Origination Lead", "Founding Applied AI Engineer", "Deal Origination Analyst"];
+// Roles are not listed here: the site's Apply buttons (data-apply) send the role name,
+// so a new role needs only a page change, not a redeploy of this service.
+const MAX_ROLE_LENGTH = 120;
 // Earlier names for the same role; pages cached in visitors' browsers may still send them.
 const LEGACY_ROLES = { "Origination Lead": "Founding Origination Lead", "Head of Origination": "Founding Origination Lead" };
 const MAX_WHY_WORDS = 200;
@@ -50,7 +52,8 @@ function validate(body) {
   const phone = text(body.phone, 40);
   const linkedin = normalizeLinkedIn(body.linkedin);
   const whyHire = text(body.whyHire, 3000);
-  const role = ROLES.includes(body.role) ? body.role : Object.hasOwn(LEGACY_ROLES, body.role) ? LEGACY_ROLES[body.role] : null;
+  const roleText = text(body.role, MAX_ROLE_LENGTH);
+  const role = !roleText || /[\r\n\0]/.test(roleText) ? null : Object.hasOwn(LEGACY_ROLES, roleText) ? LEGACY_ROLES[roleText] : roleText;
 
   if (!fullName) errors.fullName = "Please enter your name.";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email.";
@@ -58,7 +61,7 @@ function validate(body) {
   if (!linkedin) errors.linkedin = "Please enter a LinkedIn profile URL.";
   if (!whyHire) errors.whyHire = "Please tell us why we should hire you.";
   else if (countWords(whyHire) > MAX_WHY_WORDS) errors.whyHire = `Please keep this to ${MAX_WHY_WORDS} words or fewer.`;
-  if (!role) errors.role = "Unknown role.";
+  if (!role) errors.role = "Missing or invalid role. Please reload the page and try again.";
 
   return { errors, submission: { role, fullName, email: email?.toLowerCase() ?? null, phone, linkedin, whyHire } };
 }
