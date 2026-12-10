@@ -12,7 +12,7 @@ const CONTACT_COLLECTION = process.env.FIRESTORE_CONTACT_COLLECTION || "contact_
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://gethadley.com,https://www.gethadley.com")
   .split(",").map((o) => o.trim()).filter(Boolean);
 
-const ROLES = ["Founding Origination Lead", "Founding Applied AI Engineer"];
+const ROLES = ["Founding Origination Lead", "Founding Applied AI Engineer", "Deal Sourcing Intern"];
 // Earlier names for the same role; pages cached in visitors' browsers may still send them.
 const LEGACY_ROLES = { "Origination Lead": "Founding Origination Lead", "Head of Origination": "Founding Origination Lead" };
 const MAX_WHY_WORDS = 200;
