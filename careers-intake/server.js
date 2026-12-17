@@ -16,7 +16,7 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://gethadley.com,h
 // so a new role needs only a page change, not a redeploy of this service.
 const MAX_ROLE_LENGTH = 120;
 // Earlier names for the same role; pages cached in visitors' browsers may still send them.
-const LEGACY_ROLES = { "Origination Lead": "Founding Origination Lead", "Head of Origination": "Founding Origination Lead" };
+const LEGACY_ROLES = { "Founding Origination Lead": "Origination Lead", "Head of Origination": "Origination Lead", "Founding Applied AI Engineer": "Applied AI Engineer" };
 const MAX_WHY_WORDS = 200;
 const MAX_BODY_BYTES = 20_000;
 

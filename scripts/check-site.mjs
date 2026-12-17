@@ -285,7 +285,7 @@ try {
         assert.ok(await evaluate("[...document.querySelectorAll('details.role')].every(role=>!role.open)"), "job descriptions begin collapsed");
         await evaluate("document.querySelector('#origination-lead > summary').click()");
         assert.equal(await evaluate("document.querySelector('#origination-lead').open"), true);
-        assert.equal(await evaluate("document.querySelector('#origination-lead .role-row-title').textContent"), "Founding Origination Lead");
+        assert.equal(await evaluate("document.querySelector('#origination-lead .role-row-title').textContent"), "Origination Lead");
         assert.deepEqual(await evaluate("[...document.querySelectorAll('#origination-lead .role-body h3')].map(heading=>heading.textContent)"), ["Location", "Responsibilities", "Profile", "Comp"]);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('#origination-lead .role-body p')].map(paragraph=>paragraph.textContent)"), [
           "SF, in office 5 days / week",
@@ -449,8 +449,8 @@ try {
   await evaluate("document.querySelector('#origination-lead > summary').click()");
   await evaluate("document.querySelector('[data-apply]').click()");
   assert.ok(await evaluate("document.querySelector('dialog').open"), "apply opens");
-  assert.equal(await evaluate("document.querySelector('#apply-title').textContent"), "Founding Origination Lead");
-  assert.equal(await evaluate("document.querySelector('#apply-form').elements.role.value"), "Founding Origination Lead", "application identifies the renamed opening");
+  assert.equal(await evaluate("document.querySelector('#apply-title').textContent"), "Origination Lead");
+  assert.equal(await evaluate("document.querySelector('#apply-form').elements.role.value"), "Origination Lead", "application identifies the renamed opening");
   await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   await pause(100);
@@ -460,7 +460,7 @@ try {
   assert.equal(await evaluate("document.querySelector('dialog').open"), false);
   assert.equal(await evaluate("document.activeElement.matches('[data-apply]')"), true, "focus returns to apply button");
   await evaluate("document.querySelector('#founding-applied-ai-engineer > summary').click(); document.querySelectorAll('[data-apply]')[1].click()");
-  assert.equal(await evaluate("document.querySelector('#apply-title').textContent"), "Founding Applied AI Engineer");
+  assert.equal(await evaluate("document.querySelector('#apply-title').textContent"), "Applied AI Engineer");
   await evaluate("document.querySelector('#apply-form').requestSubmit()");
   assert.equal(intercepted, 0, "invalid form stays local");
   await evaluate(`(() => {
